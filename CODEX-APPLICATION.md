@@ -4,13 +4,13 @@
 
 ## 一句话定位
 
-**contextlint 是 AI agent 指令文件（AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules）的 ESLint。** 零依赖、纯本地、一条 `npx contextlint .`，把规则冲突、过时模型名、模糊措辞、缺失命令这些隐性成本变成可修复的清单。
+**contextlint 是 AI agent 指令文件（AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules）的 ESLint。** 零依赖、纯本地、一条 `npx @rzj5/contextlint .`，把规则冲突、过时模型名、模糊措辞、缺失命令这些隐性成本变成可修复的清单。
 
 ## 为什么这个项目对生态有用
 
 1. **踩中最大增量赛道。** Agent instruction file 是 2025–2026 增长最快的开发者约定：`anthropics/skills` 已 20.8 万星，Claude Code / Codex CLI / Cursor 都在读这类文件。但整个生态**没有一个 lint 工具**——这些文件从不接受静态检查，是明显的基础设施空白。
 2. **痛点真实且高频。** 同一 `AGENTS.md` 里「用中文」和「respond in English」并存 → agent 每次随机选；满屏「尽量、适当、酌情」→ 不可判定等于没写；没写测试命令 → agent 改完没法自检、PR 反复返工。这些都是每个用 agent 的团队天天遇到的问题。
-3. **零门槛、无副作用、易传播。** 不需配置、不上传文件、不改用户仓库。任何人 `npx contextlint .` 三秒出结果，天然适合 README badge、CI、pre-commit 传播。
+3. **零门槛、无副作用、易传播。** 不需配置、不上传文件、不改用户仓库。任何人 `npx @rzj5/contextlint .` 三秒出结果，天然适合 README badge、CI、pre-commit 传播。
 
 ## 项目已具备的硬证据（可复核）
 
