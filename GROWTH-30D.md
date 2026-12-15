@@ -30,7 +30,7 @@
 
 ## 第 4 周 · 证据（为申请攒材料）
 
-- [ ] 统计：star 数、外部 issue 数、被多少仓库的 CI 引用（`npx contextlint` 的 GitHub code search）
+- [ ] 统计：star 数、外部 issue 数、被多少仓库的 CI 引用（`npx @rzj5/contextlint` 的 GitHub code search）
 - [ ] 整理 adopter 列表（哪怕 1–2 个真实仓库也远胜于 0）
 - [ ] 把这些数据填进 CODEX-APPLICATION.md 第「硬证据」节，再提交表单
 
