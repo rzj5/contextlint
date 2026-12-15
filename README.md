@@ -2,7 +2,7 @@
 
 > 给 AI agent 的指令文件做 lint：在 agent 读错之前，抓出规则冲突、过时模型名、模糊措辞、缺少命令。
 
-[![npm version](https://img.shields.io/npm/v/contextlint)](https://www.npmjs.com/package/contextlint)
+[![npm version](https://img.shields.io/npm/v/%40rzj5%2Fcontextlint)](https://www.npmjs.com/package/@rzj5/contextlint)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **零依赖，Node >= 18。** 不上传任何文件，完全本地运行。
@@ -21,9 +21,9 @@
 ## 快速开始
 
 ```bash
-npx contextlint .                 # 扫描当前目录的指令文件
-npx contextlint path/to/project   # 扫描指定项目
-npx contextlint . --json          # 机器可读，接 CI / pre-commit
+npx @rzj5/contextlint .                 # 扫描当前目录的指令文件
+npx @rzj5/contextlint path/to/project   # 扫描指定项目
+npx @rzj5/contextlint . --json          # 机器可读，接 CI / pre-commit
 ```
 
 退出码：发现 `error` 级问题 → `1`；扫描失败 → `2`；通过 → `0`。
