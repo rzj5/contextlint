@@ -1,0 +1,33 @@
+name: 'contextlint'
+description: 'Lint AI agent instruction files — catch conflicting rules, stale models and vague wording'
+author: 'rzj5'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Directory to scan'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Severity that fails the build: error|warn|info|none'
+    required: false
+    default: 'error'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run contextlint
+      shell: bash
+      run: |
+        node "$GITHUB_ACTION_PATH/cli.mjs" "${{ inputs.path }}" --json > contextlint-report.json || true
+        node "$GITHUB_ACTION_PATH/badge.mjs" contextlint-report.json > contextlint-badge.svg
+        node - <<'NODE'
+const fs=require('fs')
+const r=JSON.parse(fs.readFileSync('contextlint-report.json','utf8'))
+const fail='${{ inputs.fail-on }}'
+const rank={error:3,warn:2,info:1}
+const threshold=rank[fail]||0
+const worst=Math.max(0,...r.issues.map(i=>rank[i.severity]||0))
+console.log(`contextlint: ${r.score}/100 (${r.grade}), ${r.issues.length} issues`)
+if(fail!=='none'&&worst>=threshold){console.error('::error::contextlint found blocking issues');process.exit(1)}
+NODE
