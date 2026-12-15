@@ -1,0 +1,114 @@
+// contextlint core — zero dependency, Node>=18
+import fs from 'node:fs'
+import path from 'node:path'
+
+export const INSTRUCTION_FILES = [
+  'AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'SKILL.md',
+  '.cursorrules', '.github/copilot-instructions.md', 'CONTRIBUTING.md',
+]
+
+const RULES = [
+  {
+    id: 'conflicting-language', severity: 'error',
+    title: '语言指令互相冲突',
+    check({ text }) {
+      const zh = /用中文(回答|回复|输出)|请(用|使用)中文|always (respond|answer) in chinese/i.test(text)
+      const en = /respond in english|answer in english|always use english|请用英文|用英语回答/i.test(text)
+      return zh && en ? [{ line: 1, msg: '同时要求用中文和英文回答，agent 会随机选一种。明确单一语言。' }] : []
+    },
+  },
+  {
+    id: 'stale-model', severity: 'warn',
+    title: '过时的模型名',
+    check({ text, rel }) {
+      const out = []
+      const re = /gpt-3\.5|claude-2(?:\.1)?|davinci|code-davinci|gpt-4(?![\w-])/gi
+      let m
+      while ((m = re.exec(text))) {
+        out.push({ line: text.slice(0, m.index).split('\n').length, msg: `发现过时模型名 "${m[0]}"，核对当前可用模型再写死。` })
+      }
+      return out.slice(0, 5)
+    },
+  },
+  {
+    id: 'vague-wording', severity: 'warn',
+    title: '模糊、不可执行的措辞',
+    check({ lines }) {
+      const re = /尽量|适当|合理|酌情|必要时|as appropriate|where possible|try to|when needed/i
+      const out = []
+      lines.forEach((l, i) => { if (re.test(l) && !/^\s*#/.test(l)) out.push({ line: i + 1, msg: `模糊措辞 "${(l.match(re) || [''])[0]}"：改成可判定的规则（阈值/路径/命令）。` }) })
+      return out.slice(0, 8)
+    },
+  },
+  {
+    id: 'no-commands', severity: 'warn',
+    title: '缺少构建/测试命令',
+    check({ text }) {
+      const has = /(npm|pnpm|yarn|pytest|cargo|go test|make|gradle|mvn)\b/i.test(text) && /(test|build|run|install|lint)/i.test(text)
+      return has ? [] : [{ line: 1, msg: '没有写构建/测试命令。agent 改完代码无法自检——这是 PR 返工的头号来源。' }]
+    },
+  },
+  {
+    id: 'no-scope', severity: 'info',
+    title: '缺少路径/范围约束',
+    check({ text }) {
+      const has = /(路径|目录|文件|\/|src\/|test\/|path|scope|don't touch|do not modify)/i.test(text)
+      return has ? [] : [{ line: 1, msg: '没有说明 agent 能改/不能改哪些路径，容易越界改动。' }]
+    },
+  },
+  {
+    id: 'too-long', severity: 'info',
+    title: '指令文件过长，会被截断',
+    check({ lines }) {
+      return lines.length > 400 ? [{ line: 401, msg: `${lines.length} 行，超过 400 行。多数 harness 会截断，后面的规则形同虚设。` }] : []
+    },
+  },
+]
+
+const COST = { error: 15, warn: 8, info: 3 }
+
+export function lintFile(filePath, root) {
+  const text = fs.readFileSync(filePath, 'utf8')
+  const lines = text.split('\n')
+  const rel = path.relative(root, filePath) || path.basename(filePath)
+  const issues = []
+  for (const rule of RULES) {
+    for (const hit of rule.check({ text, lines, rel })) {
+      issues.push({ file: rel, line: hit.line, severity: rule.severity, rule: rule.id, title: rule.title, msg: hit.msg })
+    }
+  }
+  return { file: rel, lines: lines.length, issues }
+}
+
+export function scan(dir = '.', opts = {}) {
+  const root = path.resolve(dir)
+  if (!fs.existsSync(root)) throw new Error(`目录不存在: ${dir}`)
+  const found = []
+  if (fs.statSync(root).isFile()) found.push(root)
+  else {
+    for (const rel of INSTRUCTION_FILES) {
+      const p = path.join(root, rel)
+      if (fs.existsSync(p) && fs.statSync(p).isFile()) found.push(p)
+    }
+  }
+  const files = found.map((p) => lintFile(p, root))
+  const issues = files.flatMap((f) => f.issues)
+  const score = Math.max(0, 100 - issues.reduce((s, i) => s + COST[i.severity], 0))
+  return { root, files: files.map(({ file, lines }) => ({ file, lines })), issues, score, grade: score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : 'D' }
+}
+
+export function format(report, json = false) {
+  if (json) return JSON.stringify(report, null, 2)
+  const { score, grade, files, issues } = report
+  const head = `contextlint — ${files.length} 个指令文件 | 评分 ${score}/100 (${grade}) | ${issues.length} 个问题\n`
+  if (!issues.length) return head + '\n✓ 没有发现问题。\n'
+  const bySev = (s) => issues.filter((i) => i.severity === s)
+  const lines = [head]
+  for (const sev of ['error', 'warn', 'info']) {
+    const group = bySev(sev)
+    if (!group.length) continue
+    lines.push(`\n[${sev.toUpperCase()}] ${group.length}`)
+    for (const i of group) lines.push(`  ${i.file}:${i.line}  ${i.title}\n      ${i.msg}`)
+  }
+  return lines.join('\n') + '\n'
+}
