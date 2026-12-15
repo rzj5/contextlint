@@ -1,0 +1,11 @@
+{
+  "name": "contextlint",
+  "version": "0.1.0",
+  "description": "Lint AI agent instruction files (AGENTS.md, CLAUDE.md, .cursorrules, SKILL.md). Catch conflicts, stale model names and vague rules before your agent misreads them.",
+  "bin": { "contextlint": "cli.mjs" },
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test.mjs" },
+  "keywords": ["ai-agent", "agents-md", "claude-md", "cursorrules", "lint", "prompt-engineering", "codex", "developer-tools", "context-engineering"],
+  "license": "MIT"
+}

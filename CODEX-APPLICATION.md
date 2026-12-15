@@ -1,0 +1,44 @@
+# Codex for Open Source 申请文案 — contextlint
+
+> 项目：https://github.com/rzj5/contextlint ｜ 维护者：rzj5（冉志坚）｜ 状态：v0.1.0 首发
+
+## 一句话定位
+
+**contextlint 是 AI agent 指令文件（AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules）的 ESLint。** 零依赖、纯本地、一条 `npx contextlint .`，把规则冲突、过时模型名、模糊措辞、缺失命令这些隐性成本变成可修复的清单。
+
+## 为什么这个项目对生态有用
+
+1. **踩中最大增量赛道。** Agent instruction file 是 2025–2026 增长最快的开发者约定：`anthropics/skills` 已 20.8 万星，Claude Code / Codex CLI / Cursor 都在读这类文件。但整个生态**没有一个 lint 工具**——这些文件从不接受静态检查，是明显的基础设施空白。
+2. **痛点真实且高频。** 同一 `AGENTS.md` 里「用中文」和「respond in English」并存 → agent 每次随机选；满屏「尽量、适当、酌情」→ 不可判定等于没写；没写测试命令 → agent 改完没法自检、PR 反复返工。这些都是每个用 agent 的团队天天遇到的问题。
+3. **零门槛、无副作用、易传播。** 不需配置、不上传文件、不改用户仓库。任何人 `npx contextlint .` 三秒出结果，天然适合 README badge、CI、pre-commit 传播。
+
+## 项目已具备的硬证据（可复核）
+
+- 零依赖，Node >= 18，`npm test` 全绿
+- 6 条检测规则，实扫本机 30+ 真实仓库，输出稳定（`score/grade/issues` 机器可读）
+- `--json` + CI 退出码 + SVG 评分徽章生成器 + GitHub composite Action
+- 完整 README / CHANGELOG / LICENSE / 测试用例
+
+## 拿到 Codex 后具体怎么用（OpenAI 明确要看的场景）
+
+| Codex 场景 | contextlint 里的具体用途 |
+|---|---|
+| PR review | 对贡献者提交的规则集改动，用 Codex 自动生成对抗性样本并验证不会误报 |
+| Maintainer automation | Codex 定期抓取真实开源仓库的 `AGENTS.md`，发现新型坏模式，提议新增 lint 规则并补回归测试 |
+| Release workflow | 发版前用 Codex 跑全量规则集 + 生成 changelog + 校验徽章/CI 产物一致 |
+| 日常 triage | 用户报「误报」时，让 Codex 复现、定位规则、给出最小修复 PR |
+
+这些直接对应官方页面列出的 "API credits for projects using Codex in pull request review, maintainer automation, release workflows, or other core OSS work"。
+
+## 填写表单的字段
+
+- **Project name**：contextlint
+- **GitHub URL**：https://github.com/rzj5/dsh-hooks → **改为** https://github.com/rzj5/contextlint
+- **Your role**：Creator and sole maintainer
+- **What the project does**：A zero-dependency linter for AI agent instruction files. It catches conflicting rules, stale model names, vague wording and missing build/test commands before an agent misreads them.
+- **Why it matters**：Every coding agent reads AGENTS.md / CLAUDE.md / SKILL.md, but none of these files are linted today. contextlint brings basic static checking to the fastest-growing convention in AI-assisted development.
+- **How you'll use Codex**：PR review of rule contributions, automated mining of real-world instruction files for new bad patterns, release verification, and triaging false-positive reports.
+
+## 提交时机判断
+
+contextlint 的价值主张比旧项目强得多（新赛道 + 零门槛 + 可见 badge 飞轮），但**刚发布时 star 仍是 0**。Codex for OSS 明确看 "meaningful usage, broad adoption, or clear importance"。建议：按 GROWTH-30D.md 跑到至少几十 star / 几个外部 issue / 1–2 个真实 adopter，再提交，通过率会高一个量级。魔力不在文案，在于**真实使用证据**。
