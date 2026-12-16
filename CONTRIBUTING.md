@@ -42,4 +42,4 @@ Open an issue with: the exact instruction-file snippet, the contextlint version,
 
 ## Commit style
 
-Plain imperative subject lines are fine. Do not mix Conventional Commits and non-Conventional subjects in the same contribution — our own `conflicting-commit-style` rule flags that inconsistency.
+Use plain imperative subject lines (e.g. `add rule X`). Keep subjects consistent within a contribution; our own `conflicting-commit-style` rule flags a mix of styles.
