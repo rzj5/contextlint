@@ -58,5 +58,15 @@ assert.equal(good.issues.length, 0, 'clean file still had issues: ' + JSON.strin
 assert.equal(good.score, 100)
 assert.equal(good.grade, 'A')
 
+// no-scope: 缺路径约束时提示，写了路径时不误报
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n请用中文回答。\n测试命令：npm test。\n`)
+assert.ok(scan(tmp).issues.find((i) => i.rule === 'no-scope'), 'missed no-scope')
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n请用中文回答。\n路径：只改 src/。\n测试命令：npm test。\n`)
+assert.equal(scan(tmp).issues.filter((i) => i.rule === 'no-scope').length, 0, 'no-scope false positive')
+
+// too-long: >400 行提示会被 harness 截断
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), Array(405).fill('用中文回答。').join('\n') + '\n路径：只改 src/。\n测试命令：npm test。\n')
+assert.ok(scan(tmp).issues.find((i) => i.rule === 'too-long'), 'missed too-long')
+
 fs.rmSync(tmp, { recursive: true, force: true })
-console.log('contextlint test OK — conflict/stale/vague/no-commands/commit-style/emphasis/package-manager detected; code-fence safe; clean file scores 100')
+console.log('contextlint test OK — all 10 rules covered (conflict/stale/vague/no-commands/no-scope/too-long/commit-style/duplicate/emphasis/package-manager); baseline+diff; code-fence safe; clean file scores 100')
