@@ -22,7 +22,7 @@
 - **self-dogfooding**：仓库自身 `AGENTS.md` 用 contextlint 扫描得 100/100 (A)，并提供现成的 GitHub Actions 工作流模板（`.github/contextlint-workflow.yml`），可在 PR/push 时自动 lint 指令文件、产出徽章并上传 artifact——"自己用自己的工具"是最强的真实性证明
 - **npm 实测**：`npm install @rzj5/contextlint@latest` 全新目录安装成功，`npx` CLI 正常运行并输出报告
 - 零依赖，Node >= 18，`npm test` 全绿（含代码块防误报回归测试）
-- 9 条检测规则，实扫本机 30+ 真实仓库 + 公开仓库指令文件，输出稳定（`score/grade/issues` 机器可读）
+- 10 条检测规则，每条都有正例/反例回归测试（`npm test` 全覆盖），实扫本机 30+ 真实仓库 + 公开仓库指令文件，输出稳定（`score/grade/issues` 机器可读）
 - `--json` + CI 退出码 + SVG 评分徽章生成器 + GitHub composite Action
 - 完整 README / CHANGELOG / LICENSE / 测试用例 / 中英双语推广文（`docs/ARTICLE.zh.md` + `docs/ARTICLE.en.md`）
 - **从「一次性 CLI」升级为「持续 PR 守卫」（v0.4.0 核心差异化）**：基线机制（`--save-baseline`/`--diff`，问题指纹剥离行号、存量可豁免）+ 递归发现 + PR 行内注释 + review comment + score/added/total outputs 的 Composite Action。这把 lint 从「跑一次得个分数就走」变成挂在 PR 上持续发生价值的钩子——解决了 lint 类工具「因果链太长、用户感知不到、无留存」的根本问题，是能真正吸引并留住使用者的产品形态。
@@ -55,4 +55,4 @@
 
 ## 提交时机判断
 
-contextlint 的价值主张比旧项目强得多（新赛道 + 零门槛 + 可见 badge 飞轮），但**刚发布时 star 仍是 0**。Codex for OSS 明确看 "meaningful usage, broad adoption, or clear importance"。建议：按 GROWTH-30D.md 跑到至少几十 star / 几个外部 issue / 1–2 个真实 adopter，再提交，通过率会高一个量级。魔力不在文案，在于**真实使用证据**。
+contextlint 的价值主张比旧项目强得多（新赛道 + 零门槛 + 可见 badge 飞轮）。当前已有：1 个真实 adopter（dsh-hooks PR #1 已合并）、2 处知名项目 PR/issue 级实证（langflow 157k star）、v0.4.0 Release + Discussion 公告、10 条规则全覆盖回归测试。但 **star 仍是 0**，Codex for OSS 明确看 "meaningful usage, broad adoption, or clear importance"。建议：按 GROWTH-30D.md 跑到至少几十 star / 3–5 个外部 adopter / 1 个知名项目正式合并工作流，再提交，通过率会高一个量级。魔力不在文案，在于**真实使用证据**。
