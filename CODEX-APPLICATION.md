@@ -17,7 +17,7 @@
 - **已真实发布到 npm，持续迭代：`@rzj5/contextlint@0.2.1`**（https://www.npmjs.com/package/@rzj5/contextlint），`npx @rzj5/contextlint .` 全网可直接运行。首发 0.1.0 → 收到真实反馈后加 3 条规则并修误报 → 连发 0.2.0/0.2.1，证明是活跃维护而非一次性提交。
 - **GitHub 公开仓库 https://github.com/rzj5/contextlint**：issues + discussions 已开启、MIT 许可、核心维护者 rzj5。
 - **已在真实开源社区产生互动**：在 `teamvibeai/poller-brain` issue #750（agent 指令文件审计）贡献了可复现的扫描方法，其 fact-check 提到的 marker 计数与工具输出一致（10 处：3× CRITICAL、5× NEVER、1× MUST、1× ALWAYS）。评论：https://github.com/teamvibeai/poller-brain/issues/750#issuecomment-7760155455
-- **self-dogfooding**：仓库自身 `AGENTS.md` 用 contextlint 扫描得 100/100 (A)，并配置了 GitHub Actions（`.github/workflows/contextlint.yml`）在每次 PR/push 时自动 lint 指令文件、产出徽章并上传 artifact——"自己用自己的工具"是最强的真实性证明
+- **self-dogfooding**：仓库自身 `AGENTS.md` 用 contextlint 扫描得 100/100 (A)，并提供现成的 GitHub Actions 工作流模板（`.github/contextlint-workflow.yml`），可在 PR/push 时自动 lint 指令文件、产出徽章并上传 artifact——"自己用自己的工具"是最强的真实性证明
 - **npm 实测**：`npm install @rzj5/contextlint@latest` 全新目录安装成功，`npx` CLI 正常运行并输出报告
 - 零依赖，Node >= 18，`npm test` 全绿（含代码块防误报回归测试）
 - 9 条检测规则，实扫本机 30+ 真实仓库 + 公开仓库指令文件，输出稳定（`score/grade/issues` 机器可读）
