@@ -34,6 +34,8 @@
 - **生态定位明确**：在 60k+ star 的 `awesome-claude-code` Linting 分类里，同类工具（agents-md-cookbook / agnix / Ctxlint / Schliff）已验证该品类需求真实存在；contextlint 以「零依赖、纯本地、10 条规则、中英双语、被 157k star 项目缺陷实证」差异化切入
 - **批量真实扫描 + 误报驱动的规则进化**：一次扫描 20 个高星项目的真实指令文件（anthropics/skills 208k、claude-code 159k、langflow 157k、vllm 99k 等），结果见 `docs/BULK-SCAN-2026-12.md`。扫描中发现 `duplicate-rules` 把 Markdown 表格行误判为重复指令，当场修规则 + 补回归测试 + 复扫验证——这正是 Codex 要支持的「真实仓库跑规则 → 发现缺陷 → 修规则补测试」闭环的手动预演。
 - **第三处真实社区贡献**：向 `anthropics/skills#2048`（关于 SKILL.md 长度上限的开放讨论）贡献了 20 个真实 SKILL.md 的行数分布实测数据，直接回答提问者关于「长度/token 成本/触发精度权衡」的问题：https://github.com/anthropics/skills/issues/2048#issuecomment-7768428962
+- **第四处真实社区贡献**：向 `anthropics/skills#591`（关于长对话中 skill 指令衰减与 index-page 模式的提案）贡献了 19 个 bundled SKILL.md 的行数分布与 references 采用率实测，支撑其阈值建议并补充「执行时强制 re-read」的要点：https://github.com/anthropics/skills/issues/591#issuecomment-7768595079
+- **第五处真实社区贡献**：向 `anthropics/claude-code#2544`（CLAUDE.md 规则被忽略，38 条讨论）贡献了 20 个高星项目指令文件的可复现实测数据，并把 static lint 定位为 advisory 检查（呼应主线程 checkable/judgement 的区分）：https://github.com/anthropics/claude-code/issues/2544#issuecomment-7768551075
 
 ## 拿到 Codex 后具体怎么用（OpenAI 明确要看的场景）
 
