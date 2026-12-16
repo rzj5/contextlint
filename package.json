@@ -1,6 +1,6 @@
 {
   "name": "@rzj5/contextlint",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Lint AI agent instruction files (AGENTS.md, CLAUDE.md, .cursorrules, SKILL.md). Catch conflicts, stale model names and vague rules before your agent misreads them.",
   "bin": { "contextlint": "cli.mjs" },
   "type": "module",
