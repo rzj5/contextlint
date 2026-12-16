@@ -58,6 +58,11 @@ assert.equal(good.issues.length, 0, 'clean file still had issues: ' + JSON.strin
 assert.equal(good.score, 100)
 assert.equal(good.grade, 'A')
 
+// markdown tables & bold headings are legitimate repeats, not duplicate rules
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n| Language | Client |\n|---|---|\n| Python | official |\n说明：用中文回答。\n路径：只改 src/。\n测试命令：npm test。\n| Language | Client |\n|---|---|\n| Go | community |\n`)
+const table = scan(tmp)
+assert.equal(table.issues.filter((i) => i.rule === 'duplicate-rules').length, 0, 'markdown table false positive')
+
 // no-scope: 缺路径约束时提示，写了路径时不误报
 fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n请用中文回答。\n测试命令：npm test。\n`)
 assert.ok(scan(tmp).issues.find((i) => i.rule === 'no-scope'), 'missed no-scope')
