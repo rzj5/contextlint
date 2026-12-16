@@ -1,6 +1,6 @@
 # Codex for Open Source 申请文案 — contextlint
 
-> 项目：https://github.com/rzj5/contextlint ｜ 维护者：rzj5（冉志坚）｜ 状态：v0.1.0 首发
+> 项目：https://github.com/rzj5/contextlint ｜ 维护者：rzj5（冉志坚）｜ 状态：v0.2.1，持续开发中
 
 ## 一句话定位
 
@@ -14,12 +14,13 @@
 
 ## 项目已具备的硬证据（可复核）
 
-- **已真实发布到 npm：`@rzj5/contextlint@0.1.0`**（https://www.npmjs.com/package/@rzj5/contextlint），`npx @rzj5/contextlint .` 全网可直接运行
-- **GitHub 公开仓库 https://github.com/rzj5/contextlint**：15 次提交、1 名核心维护者（rzj5）、issues + discussions 已开启、MIT 许可
-- 零依赖，Node >= 18，`npm test` 全绿
-- 6 条检测规则，实扫本机 30+ 真实仓库，输出稳定（`score/grade/issues` 机器可读）
+- **已真实发布到 npm，持续迭代：`@rzj5/contextlint@0.2.1`**（https://www.npmjs.com/package/@rzj5/contextlint），`npx @rzj5/contextlint .` 全网可直接运行。首发 0.1.0 → 收到真实反馈后加 3 条规则并修误报 → 连发 0.2.0/0.2.1，证明是活跃维护而非一次性提交。
+- **GitHub 公开仓库 https://github.com/rzj5/contextlint**：issues + discussions 已开启、MIT 许可、核心维护者 rzj5。
+- **已在真实开源社区产生互动**：在 `teamvibeai/poller-brain` issue #750（agent 指令文件审计）贡献了可复现的扫描方法，其 fact-check 提到的 marker 计数与工具输出一致（10 处：3× CRITICAL、5× NEVER、1× MUST、1× ALWAYS）
+- 零依赖，Node >= 18，`npm test` 全绿（含代码块防误报回归测试）
+- 9 条检测规则，实扫本机 30+ 真实仓库 + 公开仓库指令文件，输出稳定（`score/grade/issues` 机器可读）
 - `--json` + CI 退出码 + SVG 评分徽章生成器 + GitHub composite Action
-- 完整 README / CHANGELOG / LICENSE / 测试用例
+- 完整 README / CHANGELOG / LICENSE / 测试用例 / 中英双语推广文
 
 ## 拿到 Codex 后具体怎么用（OpenAI 明确要看的场景）
 
