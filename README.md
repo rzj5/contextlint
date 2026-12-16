@@ -28,6 +28,17 @@ npx @rzj5/contextlint . --json          # 机器可读，接 CI / pre-commit
 
 退出码：发现 `error` 级问题 → `1`；扫描失败 → `2`；通过 → `0`。
 
+## 谁在用（dogfooding）
+
+contextlint 首先在自己的生态里真跑：`agent-event-hooks` 仓库的 `AGENTS.md` 实扫结果 **100/100 (A)**，零问题。徽章可直接嵌进任何项目的 README：
+
+```bash
+npx @rzj5/contextlint . --json > report.json
+node badge.mjs report.json > contextlint-badge.svg
+```
+
+![contextlint badge](https://img.shields.io/badge/contextlint-100%2F100%20A-2ea043)
+
 ## 检测规则
 
 | 规则 | 级别 | 抓什么 |
