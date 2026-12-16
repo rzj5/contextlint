@@ -42,6 +42,7 @@
   - `teamvibeai/poller-brain#750`：https://github.com/teamvibeai/poller-brain/issues/750#issuecomment-7760155455
 - **批量真实扫描 + 误报驱动进化**：20 个高星项目指令文件实测（skills 208k / claude-code 159k / langflow 157k / vllm 99k），见 `docs/BULK-SCAN-2026-12.md`；扫描中发现误报→修规则→补回归测试→复扫验证，正是 Codex 要支持的闭环。
 - **维护者落地包**：`docs/ADOPT-IN-5-MINUTES.md`、`docs/REAL-WORLD-FINDINGS.md`、`docs/RULES.md`、中英双语文章（`docs/ARTICLE.zh.md` / `docs/ARTICLE.en.md`）。
+- **公认证据页（供评委逐条核验）**：`docs/CODEX-EVIDENCE.md`，含全部链接、版本数、评论 ID 与诚实的采用现状披露。
 
 ## 4. 拿到 Codex 后具体怎么用（逐字对齐官方四类用途）
 
