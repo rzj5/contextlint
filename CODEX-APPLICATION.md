@@ -1,6 +1,6 @@
 # Codex for Open Source 申请文案 — contextlint
 
-> 项目：https://github.com/rzj5/contextlint ｜ 维护者：rzj5（冉志坚）｜ 状态：v0.4.0，持续开发中
+> 项目：https://github.com/rzj5/contextlint ｜ 维护者：rzj5（冉志坚）｜ 状态：v0.4.1，持续开发中
 
 ## 一句话定位
 
@@ -14,7 +14,7 @@
 
 ## 项目已具备的硬证据（可复核）
 
-- **已真实发布到 npm，持续迭代：`@rzj5/contextlint@0.4.0`**（https://www.npmjs.com/package/@rzj5/contextlint），`npx @rzj5/contextlint .` 全网可直接运行。首发 0.1.0 → 收到真实反馈后加规则并修误报 → 连发 0.2.0/0.2.1/0.2.2/0.3.0/0.4.0，证明是活跃维护而非一次性提交。
+- **已真实发布到 npm，持续迭代：`@rzj5/contextlint@0.4.1`**（https://www.npmjs.com/package/@rzj5/contextlint），`npx @rzj5/contextlint .` 全网可直接运行。首发 0.1.0 → 收到真实反馈后加规则并修误报 → 连发 0.2.0/0.2.1/0.2.2/0.3.0/0.4.0/0.4.1（0.4.1 修复批量扫描中发现的 Markdown 表格误报），证明是活跃维护而非一次性提交。
 - **GitHub 公开仓库 https://github.com/rzj5/contextlint**：issues + discussions 已开启、MIT 许可、核心维护者 rzj5。
 - **已在真实开源社区产生两处高质量互动（非垃圾推广，均为可复核数据）**：
   1. `teamvibeai/poller-brain` issue #750（agent 指令文件审计）：贡献可复现的扫描方法，marker 计数与官方 fact-check 一致（10 处：3× CRITICAL、5× NEVER、1× MUST、1× ALWAYS）。评论：https://github.com/teamvibeai/poller-brain/issues/750#issuecomment-7760155455
