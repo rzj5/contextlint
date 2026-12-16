@@ -27,6 +27,10 @@
 - 完整 README / CHANGELOG / LICENSE / 测试用例 / 中英双语推广文（`docs/ARTICLE.zh.md` + `docs/ARTICLE.en.md`）
 - **从「一次性 CLI」升级为「持续 PR 守卫」（v0.4.0 核心差异化）**：基线机制（`--save-baseline`/`--diff`，问题指纹剥离行号、存量可豁免）+ 递归发现 + PR 行内注释 + review comment + score/added/total outputs 的 Composite Action。这把 lint 从「跑一次得个分数就走」变成挂在 PR 上持续发生价值的钩子——解决了 lint 类工具「因果链太长、用户感知不到、无留存」的根本问题，是能真正吸引并留住使用者的产品形态。
 - **10 条检测规则，并被真实 24 万星开源项目的 bug 反向验证**：`langflow-ai/langflow#16689`（157k star）报告 AGENTS.md 内部 npm（14/249 行）与 yarn（257-258 行）命令冲突。我用 contextlint 新写的第 10 条规则 `conflicting-package-manager` 在其真实 main 分支 AGENTS.md 上精准命中该冲突（npm:249 vs yarn:257），并据此向 issue 提交了可复现的扫描证据与修复建议：https://github.com/langflow-ai/langflow/issues/16689#issuecomment-7765851590 —— 这不是自己造的 demo，而是被顶级开源项目的真实缺陷反向验证了规则的必要性。
+
+- **第一个真实 adopter 已落地并合并**：`rzj5/dsh-hooks`（同维护者的第二个真实项目，非 contextlint 自身）已通过 PR https://github.com/rzj5/dsh-hooks/pull/1 把 contextlint 作为 PR 守卫接入（README 挂 100/100 badge + CI workflow 模板 + 空基线 + 文档），PR 已 squash 合并到 main（sha 4460e1c）。这是可复核的真实采用，而不只是自己的 README 自夸。
+- **第二处真实 PR 级实证**：向 `langflow-ai/langflow` 的活跃修复 PR #16756 提交独立扫描复核——修复前 `AGENTS.md` 92/100（npm/yarn 冲突命中），修复后该 PR 的 `AGENTS.md` 100/100、零问题，证明规则既能精准发现问题、也能验证修复。评论：https://github.com/langflow-ai/langflow/pull/16756#issuecomment-7767586029
+- **维护者 5 分钟落地包**：`docs/ADOPT-IN-5-MINUTES.md`（复制即用的接入清单）+ `docs/REAL-WORLD-FINDINGS.md`（23 万星 opencode / 15 万星 langflow 等 6 个真实项目、4 个命中问题的可复现体检数据），把采用成本压到最低——这是让陌生人愿意接进去的关键。
 - **生态定位明确**：在 60k+ star 的 `awesome-claude-code` Linting 分类里，同类工具（agents-md-cookbook / agnix / Ctxlint / Schliff）已验证该品类需求真实存在；contextlint 以「零依赖、纯本地、10 条规则、中英双语、被 157k star 项目缺陷实证」差异化切入
 
 ## 拿到 Codex 后具体怎么用（OpenAI 明确要看的场景）
