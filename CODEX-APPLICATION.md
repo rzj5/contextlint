@@ -14,6 +14,8 @@
 
 ## 项目已具备的硬证据（可复核）
 
+- **已真实发布到 npm：`@rzj5/contextlint@0.1.0`**（https://www.npmjs.com/package/@rzj5/contextlint），`npx @rzj5/contextlint .` 全网可直接运行
+- **GitHub 公开仓库 https://github.com/rzj5/contextlint**：15 次提交、1 名核心维护者（rzj5）、issues + discussions 已开启、MIT 许可
 - 零依赖，Node >= 18，`npm test` 全绿
 - 6 条检测规则，实扫本机 30+ 真实仓库，输出稳定（`score/grade/issues` 机器可读）
 - `--json` + CI 退出码 + SVG 评分徽章生成器 + GitHub composite Action
