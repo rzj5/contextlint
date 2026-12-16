@@ -64,7 +64,7 @@ CLI 参数：`--recursive/-r` 递归扫所有指令文件；`--save-baseline <fi
 
 ## 谁在用（dogfooding）
 
-contextlint 首先在自己的生态里真跑：`agent-event-hooks` 仓库的 `AGENTS.md` 实扫结果 **100/100 (A)**，零问题。徽章可直接嵌进任何项目的 README：
+contextlint 首先在自己的生态里真跑：第一个真实 adopter [`rzj5/dsh-hooks` PR #1](https://github.com/rzj5/dsh-hooks/pull/1) 已把它接成 PR 守卫，仓库指令文件实扫 **100/100 (A)**，零问题。徽章可直接嵌进任何项目的 README：
 
 ```bash
 npx @rzj5/contextlint . --json > report.json
@@ -87,6 +87,8 @@ node badge.mjs report.json > contextlint-badge.svg
 | `duplicate-rules` | warn | 文件内重复的规则行（代码块不算） |
 | `emphasis-overuse` | info | 过多全大写强调（CRITICAL/NEVER/MUST…） |
 | `conflicting-package-manager` | warn | 同一文件混用 npm/yarn/pnpm 命令 |
+
+每条规则的「为什么 / 反例 / 怎么改」见 [docs/RULES.md](docs/RULES.md)。
 
 内置识别文件：`AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`SKILL.md`、`.cursorrules`、`.github/copilot-instructions.md`、`CONTRIBUTING.md`。
 
@@ -112,6 +114,7 @@ contextlint 本身就是一个真实的 context-engineering 工具：它消费 a
 ## 社区与发布
 
 - Show and tell 公告：https://github.com/rzj5/contextlint/discussions/2
+- v0.4.0 Release Notes：https://github.com/rzj5/contextlint/releases/tag/v0.4.0
 - 全平台发布文案（Show HN / Reddit / X / V2EX / 掘金）：[docs/LAUNCH-POSTS.md](docs/LAUNCH-POSTS.md)
 - 真实项目体检数据：[docs/REAL-WORLD-FINDINGS.md](docs/REAL-WORLD-FINDINGS.md)
 
