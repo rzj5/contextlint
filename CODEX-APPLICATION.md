@@ -59,7 +59,7 @@
 - **GitHub URL**: `https://github.com/rzj5/contextlint`
 - **Your role**: `Creator and sole maintainer (core maintainer with write access).`
 - **GitHub username**: `rzj5`
-- **OpenAI Organization ID**: `[填入你的 org id，形如 org-xxxxxxxx]`
+- **OpenAI Organization ID**: `org-KiZVWrdqmEhujfLjxTU3d6Sd`
 - **What the project does**:
   > contextlint is a zero-dependency, fully local linter for AI agent instruction files (AGENTS.md, CLAUDE.md, SKILL.md, .cursorrules). It catches conflicting rules, stale model names, vague wording, and missing build/test commands before an agent misreads them. One command — `npx @rzj5/contextlint .` — turns hidden ambiguity into an actionable fix list, with JSON output, CI exit codes, SVG badges, and a PR-aware GitHub Action that only fails on newly introduced issues.
 - **Why it matters**:
