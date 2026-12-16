@@ -114,6 +114,7 @@ contextlint 本身就是一个真实的 context-engineering 工具：它消费 a
 ## 社区与发布
 
 - Show and tell 公告：https://github.com/rzj5/contextlint/discussions/2
+- v0.4.1 Release Notes（含 Markdown 表格误报修复）：https://github.com/rzj5/contextlint/releases/tag/v0.4.1
 - v0.4.0 Release Notes：https://github.com/rzj5/contextlint/releases/tag/v0.4.0
 - 全平台发布文案（Show HN / Reddit / X / V2EX / 掘金）：[docs/LAUNCH-POSTS.md](docs/LAUNCH-POSTS.md)
 - 真实项目体检数据：[docs/REAL-WORLD-FINDINGS.md](docs/REAL-WORLD-FINDINGS.md)
