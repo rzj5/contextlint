@@ -66,7 +66,7 @@ CLI 参数：`--recursive/-r` 递归扫所有指令文件；`--save-baseline <fi
 
 ## 谁在用（dogfooding）
 
-contextlint 首先在自己的生态里真跑：第一个真实 adopter [`rzj5/dsh-hooks` PR #1](https://github.com/rzj5/dsh-hooks/pull/1) 已把它接成 PR 守卫，仓库指令文件实扫 **100/100 (A)**，零问题。徽章可直接嵌进任何项目的 README：
+contextlint 首先在自己的生态里 dogfood：配套项目 [`rzj5/dsh-hooks` PR #1](https://github.com/rzj5/dsh-hooks/pull/1) 已把它接成 PR 守卫（同一维护者，非第三方采用），仓库指令文件实扫 **100/100 (A)**，零问题。徽章可直接嵌进任何项目的 README：
 
 ```bash
 npx @rzj5/contextlint . --json > report.json
