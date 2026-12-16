@@ -1,0 +1,42 @@
+name: contextlint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  lint:
+    name: Lint instruction files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test
+        run: npm test
+
+      - name: Self-lint (with baseline diff)
+        uses: ./
+        with:
+          path: .
+          recursive: 'true'
+          baseline: .contextlint-baseline.json
+          fail-on: error
+          comment: 'true'
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contextlint-report
+          path: |
+            contextlint-report.json
+            contextlint-badge.svg
+          if-no-files-found: ignore
