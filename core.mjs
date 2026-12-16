@@ -92,6 +92,8 @@ const RULES = [
         if (inFence) return
         const norm = l.trim().toLowerCase().replace(/^[-*\d.\s]+/, '')
         if (norm.length < 12 || /^\s*#/.test(l) || /^\s*$/.test(l)) return
+        if (/^\s*\|/.test(l)) return // Markdown table rows (header/separator/data) are not duplicated rules
+        if (/^\s*\*\*[^*]+\*\*[:：]?\s*$/.test(l)) return // bold structural headings repeat across sections legitimately
         if (/[:{}[\]<>|=]/.test(l) && /^\s*["'`]/.test(l.trim())) return // code/JSON lines
         if (seen.has(norm)) out.push({ line: i + 1, msg: `与第 ${seen.get(norm)} 行重复：「${l.trim().slice(0, 50)}」。重复指令浪费 token 且会随修改 drifting。` })
         else seen.set(norm, i + 1)
