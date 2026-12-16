@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
-- 测试补齐 10 条规则全覆盖：新增 `no-scope` / `too-long` 正例与反例回归测试
-- 新增 `docs/RULES.md`：逐条规则的为什么 / 反例 / 怎么改，及误报处理
-- README 与 CODEX-APPLICATION 补充真实 adopter、Release、Discussion 证据
+## 0.4.1 (2026-12-16)
+- 修复 `duplicate-rules` 误报：Markdown 表格行（`|---|---|`、表头、数据行）与加粗小标题不再被当成重复指令（由批量扫描 anthropics/skills 时发现）
+- 测试补齐 10 条规则全覆盖：新增 `no-scope` / `too-long` 正例与反例 + Markdown 表格防误报回归测试
+- 新增 `docs/RULES.md`（逐条规则手册）、`docs/BULK-SCAN-2026-12.md`（20 个高星项目实测）
+- README 与 CODEX-APPLICATION 补充真实 adopter、Release、Discussion、批量扫描证据
 
 ## 0.4.0 (2026-12-16)
 - **PR-aware GitHub Action**：行内注释 + PR review comment + score/added/total outputs，只卡新增问题
