@@ -109,6 +109,12 @@ contextlint — 1 个指令文件 | 评分 62/100 (C) | 4 个问题
 
 contextlint 本身就是一个真实的 context-engineering 工具：它消费 agent 生态每天产生的 instruction 文件，帮维护者把 PR 返工、行为漂移、token 浪费挡在提交之前。申请 Codex 后，API credits 会用于：让 Codex 自动在真实开源仓库的 `AGENTS.md` 上跑规则、给出补丁建议、维护规则集与回归样本——这正好是 OpenAI 在 Codex for OSS 里明确列出的 maintainer automation / PR review / release workflow 场景。
 
+## 社区与发布
+
+- Show and tell 公告：https://github.com/rzj5/contextlint/discussions/2
+- 全平台发布文案（Show HN / Reddit / X / V2EX / 掘金）：[docs/LAUNCH-POSTS.md](docs/LAUNCH-POSTS.md)
+- 真实项目体检数据：[docs/REAL-WORLD-FINDINGS.md](docs/REAL-WORLD-FINDINGS.md)
+
 ## 开发
 
 ```bash
