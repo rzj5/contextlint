@@ -14,7 +14,7 @@
 Show HN: contextlint – a linter for AGENTS.md, CLAUDE.md and SKILL.md
 
 **Body:**
-Every coding agent reads instruction files – AGENTS.md, CLAUDE.md, SKILL.md, .cursorrules. They decide how the agent behaves. Almost nobody statically checks them.
+Every coding agent reads instruction files – AGENTS.md, CLAUDE.md, SKILL.md, .cursorrules. They decide how the agent behaves. Until recently, almost nobody statically checked them — Codacy's AgentLinter and a few independent tools are only now starting to.
 
 contextlint is a zero-dependency CLI that does for these files what ESLint does for code:
 
@@ -35,7 +35,7 @@ Real-world results – I scanned public repos:
 
 I contributed the scan as independent verification to langflow PR #16756: before 92/100 (conflict detected), after 100/100, zero issues – the rule both finds and verifies the fix.
 
-The part that made me keep building it was retention. v0.4.0 adds a baseline/diff mode (fingerprints strip line numbers) and a PR-aware GitHub Action that comments inline on the changed lines and only fails on NEWLY introduced issues – so a repo with messy existing docs can adopt it without cleaning everything first. First adopter landed via dsh-hooks PR #1.
+The part that made me keep building it was retention. v0.4.0 adds a baseline/diff mode (fingerprints strip line numbers) and a PR-aware GitHub Action that comments inline on the changed lines and only fails on NEWLY introduced issues – so a repo with messy existing docs can adopt it without cleaning everything first. I dogfood it as a PR guard in a companion project via dsh-hooks PR #1 (no third-party adopters yet — early days).
 
 MIT, zero deps, Node >= 18, runs fully local (nothing uploaded).
 
