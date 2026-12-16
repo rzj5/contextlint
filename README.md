@@ -4,6 +4,8 @@
 
 [![npm version](https://img.shields.io/npm/v/%40rzj5%2Fcontextlint)](https://www.npmjs.com/package/@rzj5/contextlint)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![CI](https://github.com/rzj5/contextlint/actions/workflows/contextlint.yml/badge.svg)](https://github.com/rzj5/contextlint/actions/workflows/contextlint.yml)
+[![npm downloads](https://img.shields.io/npm/dm/%40rzj5%2Fcontextlint)](https://www.npmjs.com/package/@rzj5/contextlint)
 
 **零依赖，Node >= 18。** 不上传任何文件，完全本地运行。
 
@@ -118,6 +120,7 @@ contextlint 本身就是一个真实的 context-engineering 工具：它消费 a
 - v0.4.0 Release Notes：https://github.com/rzj5/contextlint/releases/tag/v0.4.0
 - 全平台发布文案（Show HN / Reddit / X / V2EX / 掘金）：[docs/LAUNCH-POSTS.md](docs/LAUNCH-POSTS.md)
 - 真实项目体检数据：[docs/REAL-WORLD-FINDINGS.md](docs/REAL-WORLD-FINDINGS.md)
+- Codex for OSS 可核验证据页：[docs/CODEX-EVIDENCE.md](docs/CODEX-EVIDENCE.md)
 
 ## 开发
 
