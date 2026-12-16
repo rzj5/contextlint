@@ -49,6 +49,9 @@ node badge.mjs report.json > contextlint-badge.svg
 | `no-commands` | warn | 没有构建/测试命令 |
 | `no-scope` | info | 没有说明 agent 能改哪些路径 |
 | `too-long` | info | 超过 400 行（多数 harness 会截断） |
+| `conflicting-commit-style` | warn | 同时要求 Conventional Commits 和普通祈使句 |
+| `duplicate-rules` | warn | 文件内重复的规则行（代码块不算） |
+| `emphasis-overuse` | info | 过多全大写强调（CRITICAL/NEVER/MUST…） |
 
 内置识别文件：`AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`SKILL.md`、`.cursorrules`、`.github/copilot-instructions.md`、`CONTRIBUTING.md`。
 
