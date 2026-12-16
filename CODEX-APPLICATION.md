@@ -32,6 +32,8 @@
 - **第二处真实 PR 级实证**：向 `langflow-ai/langflow` 的活跃修复 PR #16756 提交独立扫描复核——修复前 `AGENTS.md` 92/100（npm/yarn 冲突命中），修复后该 PR 的 `AGENTS.md` 100/100、零问题，证明规则既能精准发现问题、也能验证修复。评论：https://github.com/langflow-ai/langflow/pull/16756#issuecomment-7767586029
 - **维护者 5 分钟落地包**：`docs/ADOPT-IN-5-MINUTES.md`（复制即用的接入清单）+ `docs/REAL-WORLD-FINDINGS.md`（23 万星 opencode / 15 万星 langflow 等 6 个真实项目、4 个命中问题的可复现体检数据），把采用成本压到最低——这是让陌生人愿意接进去的关键。
 - **生态定位明确**：在 60k+ star 的 `awesome-claude-code` Linting 分类里，同类工具（agents-md-cookbook / agnix / Ctxlint / Schliff）已验证该品类需求真实存在；contextlint 以「零依赖、纯本地、10 条规则、中英双语、被 157k star 项目缺陷实证」差异化切入
+- **批量真实扫描 + 误报驱动的规则进化**：一次扫描 20 个高星项目的真实指令文件（anthropics/skills 208k、claude-code 159k、langflow 157k、vllm 99k 等），结果见 `docs/BULK-SCAN-2026-12.md`。扫描中发现 `duplicate-rules` 把 Markdown 表格行误判为重复指令，当场修规则 + 补回归测试 + 复扫验证——这正是 Codex 要支持的「真实仓库跑规则 → 发现缺陷 → 修规则补测试」闭环的手动预演。
+- **第三处真实社区贡献**：向 `anthropics/skills#2048`（关于 SKILL.md 长度上限的开放讨论）贡献了 20 个真实 SKILL.md 的行数分布实测数据，直接回答提问者关于「长度/token 成本/触发精度权衡」的问题：https://github.com/anthropics/skills/issues/2048#issuecomment-7768428962
 
 ## 拿到 Codex 后具体怎么用（OpenAI 明确要看的场景）
 
