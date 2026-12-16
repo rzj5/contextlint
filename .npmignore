@@ -1,0 +1,4 @@
+.growth-log.jsonl
+*.tgz
+node_modules/
+docs/
