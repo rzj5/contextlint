@@ -59,6 +59,9 @@ npx @rzj5/contextlint . --recursive --save-baseline .contextlint-baseline.json
 
 CLI 参数：`--recursive/-r` 递归扫所有指令文件；`--save-baseline <file>` 存基线；`--diff <file>` 只报新增问题。
 
+→ **维护者 5 分钟接入清单**：[docs/ADOPT-IN-5-MINUTES.md](docs/ADOPT-IN-5-MINUTES.md)（复制即用）
+→ **真实开源项目体检数据**：[docs/REAL-WORLD-FINDINGS.md](docs/REAL-WORLD-FINDINGS.md)（23 万星 opencode、15 万星 langflow 等实测）
+
 ## 谁在用（dogfooding）
 
 contextlint 首先在自己的生态里真跑：`agent-event-hooks` 仓库的 `AGENTS.md` 实扫结果 **100/100 (A)**，零问题。徽章可直接嵌进任何项目的 README：
