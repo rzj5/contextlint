@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.0 (2026-12-16)
+- **PR-aware GitHub Action**：行内注释 + PR review comment + score/added/total outputs，只卡新增问题
+- 新增 baseline 基线机制：`--save-baseline` / `--diff`，问题指纹剥离行号，存量问题可豁免
+- 新增 `--recursive/-r`：递归发现子目录里的指令文件，跳过 node_modules/.git/dist 等
+- 定位从「一次性 CLI」升级为「持续 PR 守卫」，可直接在已有技术债的仓库接入
+
+## 0.3.0 (2026-12-16)
+- 新增 10th 规则 `conflicting-package-manager`：检测同一指令文件混用 npm/yarn/pnpm/bun 命令（源自 langflow#16689 真实缺陷）
+- 单行内明确写「npm 或 yarn」视为任选，不误报
+- 测试覆盖冲突命中与任选不误报
+
+## 0.2.2 (2026-12-16)
+- 对齐发布版本到 npm latest（0.2.2）
+- 文档与社区证据更新：两处真实开源 issue 的可复核贡献记录
+
+## 0.2.0 (2026-12-16)
+- 新增 3 条规则：`conflicting-commit-style`（commit 风格冲突）、`duplicate-rules`（重复规则行，跳过代码块）、`emphasis-overuse`（全大写强调过多）
+- 用真实开源仓库的指令文件验证并修正误报（代码块不再触发 duplicate-rules）
+- 9 条规则，测试覆盖新增规则与代码块防误报
+
 ## 0.1.0 (2026-12-16)
 - 首个公开版本。零依赖，Node >= 18。
 - 6 条规则：conflicting-language / stale-model / vague-wording / no-commands / no-scope / too-long

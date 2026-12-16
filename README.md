@@ -2,7 +2,7 @@
 
 > 给 AI agent 的指令文件做 lint：在 agent 读错之前，抓出规则冲突、过时模型名、模糊措辞、缺少命令。
 
-[![npm version](https://img.shields.io/npm/v/contextlint)](https://www.npmjs.com/package/contextlint)
+[![npm version](https://img.shields.io/npm/v/%40rzj5%2Fcontextlint)](https://www.npmjs.com/package/@rzj5/contextlint)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **零依赖，Node >= 18。** 不上传任何文件，完全本地运行。
@@ -21,12 +21,54 @@
 ## 快速开始
 
 ```bash
-npx contextlint .                 # 扫描当前目录的指令文件
-npx contextlint path/to/project   # 扫描指定项目
-npx contextlint . --json          # 机器可读，接 CI / pre-commit
+npx @rzj5/contextlint .                 # 扫描当前目录的指令文件
+npx @rzj5/contextlint path/to/project   # 扫描指定项目
+npx @rzj5/contextlint . --json          # 机器可读，接 CI / pre-commit
 ```
 
 退出码：发现 `error` 级问题 → `1`；扫描失败 → `2`；通过 → `0`。
+
+> 国内镜像（npmmirror）同步新版本有延迟。若 `npx @rzj5/contextlint .` 提示版本不存在，用官方源：`npm_config_registry=https://registry.npmjs.org npx -y @rzj5/contextlint@latest .`
+
+### 用于 CI：只卡新增问题（PR-aware）
+
+一次性分数很容易被忽略。contextlint 的 GitHub Action 只对新引入的问题报错、在 PR diff 的具体行内标注、并发一条 review comment——所以即使仓库里的指令文件本来就很乱，也能直接接入而不用先全改完。
+
+```yaml
+# .github/workflows/contextlint.yml
+permissions:
+  contents: read
+  pull-requests: write   # 发 review comment 需要
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rzj5/contextlint@v0.4.0
+        with:
+          fail-on: warn
+```
+
+先冻结存量基线（行号被剥离，行号漂移不会造成噪音）：
+
+```bash
+npx @rzj5/contextlint . --recursive --save-baseline .contextlint-baseline.json
+```
+
+之后 CI 里配置 `baseline: .contextlint-baseline.json`，只有新增违规才让构建失败。
+
+CLI 参数：`--recursive/-r` 递归扫所有指令文件；`--save-baseline <file>` 存基线；`--diff <file>` 只报新增问题。
+
+## 谁在用（dogfooding）
+
+contextlint 首先在自己的生态里真跑：`agent-event-hooks` 仓库的 `AGENTS.md` 实扫结果 **100/100 (A)**，零问题。徽章可直接嵌进任何项目的 README：
+
+```bash
+npx @rzj5/contextlint . --json > report.json
+node badge.mjs report.json > contextlint-badge.svg
+```
+
+![contextlint badge](https://img.shields.io/badge/contextlint-100%2F100%20A-2ea043)
 
 ## 检测规则
 
@@ -38,6 +80,10 @@ npx contextlint . --json          # 机器可读，接 CI / pre-commit
 | `no-commands` | warn | 没有构建/测试命令 |
 | `no-scope` | info | 没有说明 agent 能改哪些路径 |
 | `too-long` | info | 超过 400 行（多数 harness 会截断） |
+| `conflicting-commit-style` | warn | 同时要求 Conventional Commits 和普通祈使句 |
+| `duplicate-rules` | warn | 文件内重复的规则行（代码块不算） |
+| `emphasis-overuse` | info | 过多全大写强调（CRITICAL/NEVER/MUST…） |
+| `conflicting-package-manager` | warn | 同一文件混用 npm/yarn/pnpm 命令 |
 
 内置识别文件：`AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`SKILL.md`、`.cursorrules`、`.github/copilot-instructions.md`、`CONTRIBUTING.md`。
 

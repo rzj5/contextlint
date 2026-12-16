@@ -1,5 +1,5 @@
 name: 'contextlint'
-description: 'Lint AI agent instruction files — catch conflicting rules, stale models and vague wording'
+description: 'Lint AI agent instruction files — PR-aware: only fail on NEW issues, with inline annotations and a review comment'
 author: 'rzj5'
 branding:
   icon: 'check-circle'
@@ -9,25 +9,60 @@ inputs:
     description: 'Directory to scan'
     required: false
     default: '.'
+  recursive:
+    description: 'Scan all instruction files recursively (not just repo root)'
+    required: false
+    default: 'true'
   fail-on:
     description: 'Severity that fails the build: error|warn|info|none'
     required: false
     default: 'error'
+  baseline:
+    description: 'Path to baseline JSON. Existing issues are exempted; only new ones fail. Leave empty to scan all.'
+    required: false
+    default: ''
+  comment:
+    description: 'Post a summary review comment on PRs (requires pull-requests: write permission)'
+    required: false
+    default: 'true'
+outputs:
+  score:
+    description: 'Score 0-100'
+    value: ${{ steps.run.outputs.score }}
+  added:
+    description: 'Number of newly introduced issues'
+    value: ${{ steps.run.outputs.added }}
+  total:
+    description: 'Total issues (after baseline diff, if any)'
+    value: ${{ steps.run.outputs.total }}
 runs:
   using: 'composite'
   steps:
     - name: Run contextlint
+      id: run
       shell: bash
+      env:
+        PATH_ARG: ${{ inputs.path }}
+        RECURSIVE: ${{ inputs.recursive }}
+        BASELINE: ${{ inputs.baseline }}
+        FAIL_ON: ${{ inputs.fail-on }}
       run: |
-        node "$GITHUB_ACTION_PATH/cli.mjs" "${{ inputs.path }}" --json > contextlint-report.json || true
+        set -e
+        FLAGS=""
+        [ "$RECURSIVE" = "true" ] && FLAGS="$FLAGS --recursive"
+        if [ -n "$BASELINE" ] && [ -f "$BASELINE" ]; then FLAGS="$FLAGS --diff $BASELINE"; fi
+        # shellcheck disable=SC2086
+        npx --yes @rzj5/contextlint@latest "$PATH_ARG" $FLAGS --json > contextlint-report.json || true
         node "$GITHUB_ACTION_PATH/badge.mjs" contextlint-report.json > contextlint-badge.svg
-        node - <<'NODE'
-const fs=require('fs')
-const r=JSON.parse(fs.readFileSync('contextlint-report.json','utf8'))
-const fail='${{ inputs.fail-on }}'
-const rank={error:3,warn:2,info:1}
-const threshold=rank[fail]||0
-const worst=Math.max(0,...r.issues.map(i=>rank[i.severity]||0))
-console.log(`contextlint: ${r.score}/100 (${r.grade}), ${r.issues.length} issues`)
-if(fail!=='none'&&worst>=threshold){console.error('::error::contextlint found blocking issues');process.exit(1)}
-NODE
+        FAIL_ON="$FAIL_ON" node "$GITHUB_ACTION_PATH/scripts/action-report.mjs"
+    - name: Comment summary on PR
+      if: ${{ inputs.comment == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        node "$GITHUB_ACTION_PATH/scripts/action-comment.mjs" > contextlint-comment.md
+        gh api "repos/$REPO/issues/$PR/comments" --input contextlint-comment.md \
+          -H 'Accept: application/vnd.github+json' 2>/dev/null || echo '::notice::PR comment skipped (check permissions)'

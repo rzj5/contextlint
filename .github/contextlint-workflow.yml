@@ -1,0 +1,31 @@
+name: contextlint
+
+on:
+  push:
+    paths: ['**/AGENTS.md', '**/CLAUDE.md', '**/*.md']
+  pull_request:
+    paths: ['**/AGENTS.md', '**/CLAUDE.md', '**/*.md']
+
+jobs:
+  lint-instruction-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lint agent instruction files with contextlint
+        run: |
+          npx --yes @rzj5/contextlint@latest . --json > report.json || true
+          cat report.json
+      - name: Generate badge
+        run: |
+          npx --yes @rzj5/contextlint@latest . --json > report.json || true
+          curl -s https://raw.githubusercontent.com/rzj5/contextlint/main/badge.mjs > badge.mjs
+          node badge.mjs report.json > contextlint-badge.svg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contextlint-report
+          path: |
+            report.json
+            contextlint-badge.svg

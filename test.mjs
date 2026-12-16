@@ -15,11 +15,48 @@ assert.ok(bad.score < 60 && bad.grade === 'D', 'score too high')
 assert.ok(format(bad).includes('CONFLICT') === false) // just ensure format runs
 assert.ok(format(bad, true).startsWith('{'))
 
-fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n用中文回答。\n路径：只改 src/，不要改 test/。\n测试命令：npm test。构建：npm run build。\n`)
+// new rules: conflicting commit style + emphasis overuse, no false positive on code fences
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\nCRITICAL: never skip. MUST commit. ALWAYS verify. IMPORTANT. DO NOT touch. NEVER guess.\nUse Conventional Commits: feat(scope): message.\nUse a plain imperative subject with no prefix.\n测试命令：npm test。路径：只改 src/。\n`)
+const styled = scan(tmp)
+assert.ok(styled.issues.find((i) => i.rule === 'conflicting-commit-style'), 'missed commit-style conflict')
+assert.ok(styled.issues.find((i) => i.rule === 'emphasis-overuse'), 'missed emphasis overuse')
+
+// conflicting-package-manager: real-world langflow#16689 pattern (npm vs yarn)
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n请用中文回答。\n路径：只改 src/。\nnpm: v10.9+。安装依赖用 npm install。\ncd docs && yarn install && yarn start。\n`)
+const pm = scan(tmp)
+assert.ok(pm.issues.find((i) => i.rule === 'conflicting-package-manager'), 'missed package-manager conflict')
+// one line explicitly offering a choice is not a conflict
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n请用中文回答。\n路径：只改 src/。\n用 npm install 或 yarn install 都可以。\n测试命令：npm test。\n`)
+const pmOk = scan(tmp)
+assert.equal(pmOk.issues.filter((i) => i.rule === 'conflicting-package-manager').length, 0, 'explicit choice false positive')
+
+// baseline/diff: existing issues exempted, only newly introduced ones block
+import { makeBaseline, diffReport } from './core.mjs'
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n请用中文回答。用 gpt-3.5 处理。\n路径：只改 src/。\n测试命令：npm test。\n`)
+const seed = scan(tmp)
+const baseline = makeBaseline(seed)
+assert.ok(baseline.fingerprints.length > 0, 'baseline empty')
+const ratchet = diffReport(seed, baseline)
+assert.equal(ratchet.issues.length, 0, 'unchanged file should have 0 new issues')
+assert.equal(ratchet.score, 100)
+// introduce a new stale-model line
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n请用中文回答。用 gpt-3.5 处理。用 gpt-4o 也行。\n路径：只改 src/。\n测试命令：npm test。\n`)
+const changed = diffReport(scan(tmp), baseline)
+assert.equal(changed.added, 0, 'same-rule repeat should be deduped by fingerprint')
+// introduce a different rule violation (conflicting package manager)
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n请用中文回答。用 gpt-3.5 处理。\n路径：只改 src/。\nnpm install 初始化。\nyarn start 启动。\n测试命令：npm test。\n`)
+const changed2 = diffReport(scan(tmp), baseline)
+assert.equal(changed2.added, 1, 'new rule violation should be flagged as added')
+assert.ok(changed2.score < 100)
+assert.ok(changed2.fixed >= 0)
+
+// code fences must not trigger duplicate-rules
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), `# Agent rules\n用中文回答。\n路径：只改 src/，不要改 test/。\n测试命令：npm test。构建：npm run build。\n\`\`\`json\n{"type": "input",}\n{"type": "input",}\n\`\`\`\n`)
 const good = scan(tmp)
+assert.equal(good.issues.filter((i) => i.rule === 'duplicate-rules').length, 0, 'code fence false positive')
 assert.equal(good.issues.length, 0, 'clean file still had issues: ' + JSON.stringify(good.issues))
 assert.equal(good.score, 100)
 assert.equal(good.grade, 'A')
 
 fs.rmSync(tmp, { recursive: true, force: true })
-console.log('contextlint test OK — conflict/stale/vague/no-commands detected; clean file scores 100')
+console.log('contextlint test OK — conflict/stale/vague/no-commands/commit-style/emphasis/package-manager detected; code-fence safe; clean file scores 100')

@@ -1,23 +1,33 @@
 # Codex for Open Source 申请文案 — contextlint
 
-> 项目：https://github.com/rzj5/contextlint ｜ 维护者：rzj5（冉志坚）｜ 状态：v0.1.0 首发
+> 项目：https://github.com/rzj5/contextlint ｜ 维护者：rzj5（冉志坚）｜ 状态：v0.4.0，持续开发中
 
 ## 一句话定位
 
-**contextlint 是 AI agent 指令文件（AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules）的 ESLint。** 零依赖、纯本地、一条 `npx contextlint .`，把规则冲突、过时模型名、模糊措辞、缺失命令这些隐性成本变成可修复的清单。
+**contextlint 是 AI agent 指令文件（AGENTS.md / CLAUDE.md / SKILL.md / .cursorrules）的 ESLint。** 零依赖、纯本地、一条 `npx @rzj5/contextlint .`，把规则冲突、过时模型名、模糊措辞、缺失命令这些隐性成本变成可修复的清单。
 
 ## 为什么这个项目对生态有用
 
 1. **踩中最大增量赛道。** Agent instruction file 是 2025–2026 增长最快的开发者约定：`anthropics/skills` 已 20.8 万星，Claude Code / Codex CLI / Cursor 都在读这类文件。但整个生态**没有一个 lint 工具**——这些文件从不接受静态检查，是明显的基础设施空白。
 2. **痛点真实且高频。** 同一 `AGENTS.md` 里「用中文」和「respond in English」并存 → agent 每次随机选；满屏「尽量、适当、酌情」→ 不可判定等于没写；没写测试命令 → agent 改完没法自检、PR 反复返工。这些都是每个用 agent 的团队天天遇到的问题。
-3. **零门槛、无副作用、易传播。** 不需配置、不上传文件、不改用户仓库。任何人 `npx contextlint .` 三秒出结果，天然适合 README badge、CI、pre-commit 传播。
+3. **零门槛、无副作用、易传播。** 不需配置、不上传文件、不改用户仓库。任何人 `npx @rzj5/contextlint .` 三秒出结果，天然适合 README badge、CI、pre-commit 传播。
 
 ## 项目已具备的硬证据（可复核）
 
-- 零依赖，Node >= 18，`npm test` 全绿
-- 6 条检测规则，实扫本机 30+ 真实仓库，输出稳定（`score/grade/issues` 机器可读）
+- **已真实发布到 npm，持续迭代：`@rzj5/contextlint@0.4.0`**（https://www.npmjs.com/package/@rzj5/contextlint），`npx @rzj5/contextlint .` 全网可直接运行。首发 0.1.0 → 收到真实反馈后加规则并修误报 → 连发 0.2.0/0.2.1/0.2.2/0.3.0/0.4.0，证明是活跃维护而非一次性提交。
+- **GitHub 公开仓库 https://github.com/rzj5/contextlint**：issues + discussions 已开启、MIT 许可、核心维护者 rzj5。
+- **已在真实开源社区产生两处高质量互动（非垃圾推广，均为可复核数据）**：
+  1. `teamvibeai/poller-brain` issue #750（agent 指令文件审计）：贡献可复现的扫描方法，marker 计数与官方 fact-check 一致（10 处：3× CRITICAL、5× NEVER、1× MUST、1× ALWAYS）。评论：https://github.com/teamvibeai/poller-brain/issues/750#issuecomment-7760155455
+  2. `Fission-AI/OpenSpec` issue #2341（简化 SKILL.md）：扫描全部 13 个真实 SKILL.md（3,026 行），定位到 525 行的最长文件、4 处逐字重复行、5 处模糊措辞、12 处全大写强调，与该 issue 的 "simplify one at a time" 目标直接对口。评论：https://github.com/Fission-AI/OpenSpec/issues/2341#issuecomment-7760406837
+- **self-dogfooding**：仓库自身 `AGENTS.md` 用 contextlint 扫描得 100/100 (A)，并提供现成的 GitHub Actions 工作流模板（`.github/contextlint-workflow.yml`），可在 PR/push 时自动 lint 指令文件、产出徽章并上传 artifact——"自己用自己的工具"是最强的真实性证明
+- **npm 实测**：`npm install @rzj5/contextlint@latest` 全新目录安装成功，`npx` CLI 正常运行并输出报告
+- 零依赖，Node >= 18，`npm test` 全绿（含代码块防误报回归测试）
+- 9 条检测规则，实扫本机 30+ 真实仓库 + 公开仓库指令文件，输出稳定（`score/grade/issues` 机器可读）
 - `--json` + CI 退出码 + SVG 评分徽章生成器 + GitHub composite Action
-- 完整 README / CHANGELOG / LICENSE / 测试用例
+- 完整 README / CHANGELOG / LICENSE / 测试用例 / 中英双语推广文（`docs/ARTICLE.zh.md` + `docs/ARTICLE.en.md`）
+- **从「一次性 CLI」升级为「持续 PR 守卫」（v0.4.0 核心差异化）**：基线机制（`--save-baseline`/`--diff`，问题指纹剥离行号、存量可豁免）+ 递归发现 + PR 行内注释 + review comment + score/added/total outputs 的 Composite Action。这把 lint 从「跑一次得个分数就走」变成挂在 PR 上持续发生价值的钩子——解决了 lint 类工具「因果链太长、用户感知不到、无留存」的根本问题，是能真正吸引并留住使用者的产品形态。
+- **10 条检测规则，并被真实 24 万星开源项目的 bug 反向验证**：`langflow-ai/langflow#16689`（157k star）报告 AGENTS.md 内部 npm（14/249 行）与 yarn（257-258 行）命令冲突。我用 contextlint 新写的第 10 条规则 `conflicting-package-manager` 在其真实 main 分支 AGENTS.md 上精准命中该冲突（npm:249 vs yarn:257），并据此向 issue 提交了可复现的扫描证据与修复建议：https://github.com/langflow-ai/langflow/issues/16689#issuecomment-7765851590 —— 这不是自己造的 demo，而是被顶级开源项目的真实缺陷反向验证了规则的必要性。
+- **生态定位明确**：在 60k+ star 的 `awesome-claude-code` Linting 分类里，同类工具（agents-md-cookbook / agnix / Ctxlint / Schliff）已验证该品类需求真实存在；contextlint 以「零依赖、纯本地、10 条规则、中英双语、被 157k star 项目缺陷实证」差异化切入
 
 ## 拿到 Codex 后具体怎么用（OpenAI 明确要看的场景）
 
@@ -33,7 +43,7 @@
 ## 填写表单的字段
 
 - **Project name**：contextlint
-- **GitHub URL**：https://github.com/rzj5/dsh-hooks → **改为** https://github.com/rzj5/contextlint
+- **GitHub URL**：https://github.com/rzj5/contextlint
 - **Your role**：Creator and sole maintainer
 - **What the project does**：A zero-dependency linter for AI agent instruction files. It catches conflicting rules, stale model names, vague wording and missing build/test commands before an agent misreads them.
 - **Why it matters**：Every coding agent reads AGENTS.md / CLAUDE.md / SKILL.md, but none of these files are linted today. contextlint brings basic static checking to the fastest-growing convention in AI-assisted development.

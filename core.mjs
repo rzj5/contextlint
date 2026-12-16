@@ -63,9 +63,103 @@ const RULES = [
       return lines.length > 400 ? [{ line: 401, msg: `${lines.length} 行，超过 400 行。多数 harness 会截断，后面的规则形同虚设。` }] : []
     },
   },
+  {
+    id: 'conflicting-commit-style', severity: 'warn',
+    title: 'commit 风格指令互相冲突',
+    check({ lines }) {
+      const conventional = /conventional commit|feat\(scope\)|feat\(.*\):|type\(scope\):/i
+      const plain = /plain imperative|capitalized imperative|no prefix|without prefix|plain subject/i
+      let convLine = 0, plainLine = 0
+      lines.forEach((l, i) => {
+        if (i === 0 || /^\s*#/.test(l)) return
+        if (conventional.test(l) && !convLine) convLine = i + 1
+        if (plain.test(l) && !plainLine) plainLine = i + 1
+      })
+      return convLine && plainLine
+        ? [{ line: plainLine, msg: `同时要求 Conventional Commits（第 ${convLine} 行）和普通祈使句 subject（第 ${plainLine} 行）。agent 会随机选一种，统一到一条。` }]
+        : []
+    },
+  },
+  {
+    id: 'duplicate-rules', severity: 'warn',
+    title: '重复的规则行',
+    check({ lines }) {
+      const seen = new Map()
+      const out = []
+      let inFence = false
+      lines.forEach((l, i) => {
+        if (/^\s*(```|~~~)/.test(l)) { inFence = !inFence; return }
+        if (inFence) return
+        const norm = l.trim().toLowerCase().replace(/^[-*\d.\s]+/, '')
+        if (norm.length < 12 || /^\s*#/.test(l) || /^\s*$/.test(l)) return
+        if (/[:{}[\]<>|=]/.test(l) && /^\s*["'`]/.test(l.trim())) return // code/JSON lines
+        if (seen.has(norm)) out.push({ line: i + 1, msg: `与第 ${seen.get(norm)} 行重复：「${l.trim().slice(0, 50)}」。重复指令浪费 token 且会随修改 drifting。` })
+        else seen.set(norm, i + 1)
+      })
+      return out.slice(0, 6)
+    },
+  },
+  {
+    id: 'emphasis-overuse', severity: 'info',
+    title: '全大写强调过多',
+    check({ text }) {
+      const hits = text.match(/\b(CRITICAL|NEVER|MUST|ALWAYS|IMPORTANT|DO NOT)\b/g) || []
+      return hits.length > 5
+        ? [{ line: 1, msg: `发现 ${hits.length} 处全大写强调（CRITICAL/NEVER/MUST…）。当前模型对这些不再特殊加权，改写成带理由的普通规则更有效。` }]
+        : []
+    },
+  },
+  {
+    id: 'conflicting-package-manager', severity: 'warn',
+    title: '包管理器命令互相冲突',
+    check({ lines }) {
+      const re = /\b(npm|pnpm|yarn|bun)\s+(install|add|ci|run|start|test|dev)\b/g
+      const found = new Map()
+      lines.forEach((l, i) => {
+        if (/^\s*#/.test(l)) return
+        const inLine = new Set()
+        const lineRe = new RegExp(re.source, 'g')
+        let m
+        while ((m = lineRe.exec(l))) inLine.add(m[1].toLowerCase())
+        if (inLine.size > 1) return // 同一行写「npm 或 yarn」= 明确任选，不算冲突
+        for (const pm of inLine) if (!found.has(pm)) found.set(pm, i + 1)
+      })
+      if (found.size < 2) return []
+      const parts = [...found].map(([pm, line]) => `${pm}(第 ${line} 行)`).join('、')
+      return [{ line: [...found.values()][0], msg: `同一文件混用多个包管理器命令：${parts}。agent 会随机选一种，而锁文件/脚本往往只对其中一个有效——统一到单一包管理器。` }]
+    },
+  },
 ]
 
 const COST = { error: 15, warn: 8, info: 3 }
+
+export function gradeOf(score) {
+  return score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : 'D'
+}
+
+// 问题指纹：不含行号（行号会漂移），数字归一化避免「第 249 行」这类 msg 误判
+export function fingerprint(issue) {
+  return `${issue.file}|${issue.rule}|${issue.severity}|${String(issue.msg).replace(/\d+/g, '#')}`
+}
+
+export function makeBaseline(report) {
+  return {
+    version: 1,
+    created: new Date().toISOString(),
+    count: report.issues.length,
+    fingerprints: [...new Set(report.issues.map(fingerprint))].sort(),
+  }
+}
+
+// diff 模式：只返回相对基线新增的问题——CI 里只卡新引入的，存量问题被豁免
+export function diffReport(report, baseline) {
+  const base = new Set(baseline.fingerprints || [])
+  const now = new Set(report.issues.map(fingerprint))
+  const added = report.issues.filter((i) => !base.has(fingerprint(i)))
+  const fixed = [...base].filter((fp) => !now.has(fp))
+  const score = Math.max(0, 100 - added.reduce((s, i) => s + COST[i.severity], 0))
+  return { ...report, issues: added, score, grade: gradeOf(score), added: added.length, fixed: fixed.length, diff: true }
+}
 
 export function lintFile(filePath, root) {
   const text = fs.readFileSync(filePath, 'utf8')
@@ -85,7 +179,21 @@ export function scan(dir = '.', opts = {}) {
   if (!fs.existsSync(root)) throw new Error(`目录不存在: ${dir}`)
   const found = []
   if (fs.statSync(root).isFile()) found.push(root)
-  else {
+  else if (opts.recursive) {
+    // 递归发现：跳过依赖/构建/版本控制目录，避免把第三方文件算进自己的分数
+    const SKIP = new Set(['node_modules', '.git', 'dist', 'build', '.next', '.cache', 'coverage', 'vendor'])
+    const walk = (d) => {
+      let entries = []
+      try { entries = fs.readdirSync(d, { withFileTypes: true }) } catch { return }
+      for (const e of entries) {
+        if (e.name.startsWith('.') && e.name !== '.cursorrules' && !e.name.startsWith('.cursor')) continue
+        const full = path.join(d, e.name)
+        if (e.isDirectory()) { if (!SKIP.has(e.name)) walk(full) }
+        else if (e.isFile() && INSTRUCTION_FILES.some((n) => path.basename(n) === e.name)) found.push(full)
+      }
+    }
+    walk(root)
+  } else {
     for (const rel of INSTRUCTION_FILES) {
       const p = path.join(root, rel)
       if (fs.existsSync(p) && fs.statSync(p).isFile()) found.push(p)
@@ -94,7 +202,7 @@ export function scan(dir = '.', opts = {}) {
   const files = found.map((p) => lintFile(p, root))
   const issues = files.flatMap((f) => f.issues)
   const score = Math.max(0, 100 - issues.reduce((s, i) => s + COST[i.severity], 0))
-  return { root, files: files.map(({ file, lines }) => ({ file, lines })), issues, score, grade: score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : 'D' }
+  return { root, files: files.map(({ file, lines }) => ({ file, lines })), issues, score, grade: gradeOf(score) }
 }
 
 export function format(report, json = false) {

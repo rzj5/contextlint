@@ -1,0 +1,2 @@
+{"date":"2026-12-16","stars":0,"forks":0,"issues":0,"subscribers":0,"commits":44,"contributors":1,"npm_version":"0.1.0","downloads_week":null,"downloads_month":null,"note":"基线首次记录；npm downloads API 尚未收录新包"}
+{"date":"2026-12-16","event":"9 rules -> npm 0.2.x","community_contribution":"poller-brain#750 comment","self_dogfood":"100/100 A","ci":"added .github/workflows/contextlint.yml","npm_latest":"0.2.1","npm_install_verified":true}
