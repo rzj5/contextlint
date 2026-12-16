@@ -63,6 +63,52 @@ const RULES = [
       return lines.length > 400 ? [{ line: 401, msg: `${lines.length} 行，超过 400 行。多数 harness 会截断，后面的规则形同虚设。` }] : []
     },
   },
+  {
+    id: 'conflicting-commit-style', severity: 'warn',
+    title: 'commit 风格指令互相冲突',
+    check({ lines }) {
+      const conventional = /conventional commit|feat\(scope\)|feat\(.*\):|type\(scope\):/i
+      const plain = /plain imperative|capitalized imperative|no prefix|without prefix|plain subject/i
+      let convLine = 0, plainLine = 0
+      lines.forEach((l, i) => {
+        if (i === 0 || /^\s*#/.test(l)) return
+        if (conventional.test(l) && !convLine) convLine = i + 1
+        if (plain.test(l) && !plainLine) plainLine = i + 1
+      })
+      return convLine && plainLine
+        ? [{ line: plainLine, msg: `同时要求 Conventional Commits（第 ${convLine} 行）和普通祈使句 subject（第 ${plainLine} 行）。agent 会随机选一种，统一到一条。` }]
+        : []
+    },
+  },
+  {
+    id: 'duplicate-rules', severity: 'warn',
+    title: '重复的规则行',
+    check({ lines }) {
+      const seen = new Map()
+      const out = []
+      let inFence = false
+      lines.forEach((l, i) => {
+        if (/^\s*(```|~~~)/.test(l)) { inFence = !inFence; return }
+        if (inFence) return
+        const norm = l.trim().toLowerCase().replace(/^[-*\d.\s]+/, '')
+        if (norm.length < 12 || /^\s*#/.test(l) || /^\s*$/.test(l)) return
+        if (/[:{}[\]<>|=]/.test(l) && /^\s*["'`]/.test(l.trim())) return // code/JSON lines
+        if (seen.has(norm)) out.push({ line: i + 1, msg: `与第 ${seen.get(norm)} 行重复：「${l.trim().slice(0, 50)}」。重复指令浪费 token 且会随修改 drifting。` })
+        else seen.set(norm, i + 1)
+      })
+      return out.slice(0, 6)
+    },
+  },
+  {
+    id: 'emphasis-overuse', severity: 'info',
+    title: '全大写强调过多',
+    check({ text }) {
+      const hits = text.match(/\b(CRITICAL|NEVER|MUST|ALWAYS|IMPORTANT|DO NOT)\b/g) || []
+      return hits.length > 5
+        ? [{ line: 1, msg: `发现 ${hits.length} 处全大写强调（CRITICAL/NEVER/MUST…）。当前模型对这些不再特殊加权，改写成带理由的普通规则更有效。` }]
+        : []
+    },
+  },
 ]
 
 const COST = { error: 15, warn: 8, info: 3 }
