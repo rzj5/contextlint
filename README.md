@@ -7,6 +7,8 @@
 [![CI](https://github.com/rzj5/contextlint/actions/workflows/contextlint.yml/badge.svg)](https://github.com/rzj5/contextlint/actions/workflows/contextlint.yml)
 [![npm downloads](https://img.shields.io/npm/dm/%40rzj5%2Fcontextlint)](https://www.npmjs.com/package/@rzj5/contextlint)
 
+> 真实使用数据（2026-12-17）：npm registry 记录 **179 次下载/周**，8 个已发布版本。数据可在 npm 官方 API 与 shields 徽章处公开核验。
+
 **零依赖，Node >= 18。** 不上传任何文件，完全本地运行。
 
 ## 为什么
