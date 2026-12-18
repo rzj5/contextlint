@@ -1,11 +1,16 @@
 {
   "name": "@rzj5/contextlint",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Lint AI agent instruction files (AGENTS.md, CLAUDE.md, .cursorrules, SKILL.md). Catch conflicts, stale model names and vague rules before your agent misreads them.",
   "bin": { "contextlint": "cli.mjs" },
   "type": "module",
   "engines": { "node": ">=18" },
   "scripts": { "test": "node test.mjs" },
   "keywords": ["ai-agent", "agents-md", "claude-md", "cursorrules", "lint", "prompt-engineering", "codex", "developer-tools", "context-engineering"],
-  "license": "MIT"
+  "license": "MIT",
+  "author": "rzj5 (https://github.com/rzj5)",
+  "repository": { "type": "git", "url": "git+https://github.com/rzj5/contextlint.git" },
+  "homepage": "https://github.com/rzj5/contextlint#readme",
+  "bugs": { "url": "https://github.com/rzj5/contextlint/issues" },
+  "files": ["cli.mjs", "core.mjs", "badge.mjs", "scripts/", "action.yml", "README.md", "CHANGELOG.md", "LICENSE"]
 }
