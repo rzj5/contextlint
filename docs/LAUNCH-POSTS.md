@@ -111,4 +111,4 @@ GitHub: https://github.com/rzj5/contextlint
 你的 AGENTS.md 从没被 lint 过——我写了个工具，扫真实开源仓库抓到一堆问题
 
 **正文：**
-（沿用 docs/ARTICLE.zh.md 全文，发布前把规则表从 9 条更新为 10 条，补上 conflicting-package-manager，并在末尾加"真实发现"链接与 5 分钟接入链接。）
+（沿用 docs/ARTICLE.zh.md 全文，规则表已更新为 10 条并含 conflicting-package-manager，末尾附"真实发现"与 5 分钟接入链接。）
