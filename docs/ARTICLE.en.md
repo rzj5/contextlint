@@ -23,7 +23,7 @@ contextlint is a zero-dependency, fully local CLI. One command scans the instruc
 npx @rzj5/contextlint .
 ```
 
-It does not modify files, upload anything, or require configuration. Ten rules cover real failure modes:
+It does not modify files, upload anything, or require configuration. Eleven rules cover real failure modes:
 
 | Rule | Severity | Catches |
 |---|---|---|
@@ -37,6 +37,7 @@ It does not modify files, upload anything, or require configuration. Ten rules c
 | `no-scope` | info | agent's writable paths not declared |
 | `too-long` | info | over 400 lines (most harnesses truncate) |
 | `conflicting-package-manager` | warn | npm/yarn/pnpm mixed in one file |
+| `merge-conflict-marker` | error | unresolved Git conflict markers (`<<<<<<<` / `>>>>>>>`) |
 
 Score is `100 - Σ(error:15, warn:8, info:3)`, floored at 0. `--json` is machine-readable and the exit code drops straight into CI.
 
