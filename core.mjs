@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-export const VERSION = '0.5.0'
+export const VERSION = '0.5.1'
 
 export const INSTRUCTION_FILES = [
   'AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'SKILL.md',
@@ -142,6 +142,17 @@ const RULES = [
       if (found.size < 2) return []
       const parts = [...found].map(([pm, line]) => `${pm}(第 ${line} 行)`).join('、')
       return [{ line: [...found.values()][0], msg: `同一文件混用多个包管理器命令：${parts}。agent 会随机选一种，而锁文件/脚本往往只对其中一个有效——统一到单一包管理器。` }]
+    },
+  },
+  {
+    id: 'merge-conflict-marker', severity: 'error',
+    title: '未解决的 Git 合并冲突标记',
+    check({ proseLines }) {
+      const out = []
+      proseLines.forEach((l, i) => {
+        if (/^(<{7}|>{7})(\s|$)/.test(l)) out.push({ line: i + 1, msg: `发现未解决的 Git 合并冲突标记「${l.slice(0, 7)}」：agent 会把两套互相矛盾的指令一起读进去（如 AGENTS.md 冲突后 OpenCode 仍注入 instructionDelta）。先解决冲突再提交。` })
+      })
+      return out.slice(0, 5)
     },
   },
 ]
