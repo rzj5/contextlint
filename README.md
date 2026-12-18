@@ -7,7 +7,7 @@
 [![CI](https://github.com/rzj5/contextlint/actions/workflows/contextlint.yml/badge.svg)](https://github.com/rzj5/contextlint/actions/workflows/contextlint.yml)
 [![npm downloads](https://img.shields.io/npm/dm/%40rzj5%2Fcontextlint)](https://www.npmjs.com/package/@rzj5/contextlint)
 
-> 真实使用数据（2026-12-18）：npm registry 记录 **1192 次下载/周**，10 个已发布版本。数据可在 npm 官方 API 与 shields 徽章处公开核验。
+> 真实使用数据（2026-12-18）：npm registry 记录 **1192 次下载/周**，11 个已发布版本。数据可在 npm 官方 API 与 shields 徽章处公开核验。
 
 **零依赖，Node >= 18。** 不上传任何文件，完全本地运行。
 
@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: rzj5/contextlint@v0.5.0
+      - uses: rzj5/contextlint@v0.5.1
         with:
           fail-on: warn
 ```
@@ -108,6 +108,7 @@ node badge.mjs report.json > contextlint-badge.svg
 | `duplicate-rules` | warn | 文件内重复的规则行（代码块不算） |
 | `emphasis-overuse` | info | 过多全大写强调（CRITICAL/NEVER/MUST…） |
 | `conflicting-package-manager` | warn | 同一文件混用 npm/yarn/pnpm 命令 |
+| `merge-conflict-marker` | error | 未解决的 Git 合并冲突标记（`<<<<<<<` / `>>>>>>>`） |
 
 每条规则的「为什么 / 反例 / 怎么改」见 [docs/RULES.md](docs/RULES.md)。
 
@@ -135,6 +136,7 @@ contextlint 本身就是一个真实的 context-engineering 工具：它消费 a
 ## 社区与发布
 
 - Show and tell 公告：https://github.com/rzj5/contextlint/discussions/2
+- v0.5.1 Release Notes（merge-conflict-marker 规则）：https://github.com/rzj5/contextlint/releases/tag/v0.5.1
 - v0.5.0 Release Notes（配置/SARIF/围栏修复）：https://github.com/rzj5/contextlint/releases/tag/v0.5.0
 - v0.4.1 Release Notes（含 Markdown 表格误报修复）：https://github.com/rzj5/contextlint/releases/tag/v0.4.1
 - v0.4.0 Release Notes：https://github.com/rzj5/contextlint/releases/tag/v0.4.0
