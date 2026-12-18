@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 (2026-12-19)
+- 新增第 11 条规则 `merge-conflict-marker`（error）：检测指令文件里未解决的 Git 合并冲突标记（`<<<<<<<` / `>>>>>>>`）。源自真实 issue `anomalyco/opencode#72470`（冲突中的 AGENTS.md 被注入会话）；代码块内示例不误报
+- 测试补齐 11 条规则全覆盖
+
 ## 0.5.0 (2026-12-18)
 - 新增 `--help` / `--version`（此前 `--help` 会直接扫描当前目录）
 - 代码块围栏真正对所有文本类规则生效（此前只有 `duplicate-rules` 处理，文档承诺与实现不符）；`no-commands` 仍读取围栏内命令
