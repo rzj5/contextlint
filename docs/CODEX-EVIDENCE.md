@@ -53,7 +53,8 @@ each exists, author is `rzj5`, and each body mentions contextlint.
 - GitHub code search finds other repositories named "contextlint", but their workflows call
   their own `run-contextlint.ts` scripts; they do **not** use `@rzj5/contextlint`. Not counted.
 - GitHub stars: 0. The npm registry confirms 8 published versions; the npm download API now
-  reports **179 downloads in the last week / last month** (2026-12-17). Real usage exists,
+  reports **1,106 downloads in the last week / last month** (2026-12-18; up from 179 on
+  2026-12-17, with a single 927-download spike on 2026-12-16). Real usage exists,
   though it has not yet converted into stars or third-party GitHub integrations.
 - Reported plainly because the program verifies GitHub accounts and repository activity.
 
