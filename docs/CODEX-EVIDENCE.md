@@ -1,7 +1,7 @@
 # contextlint — Codex for OSS: verifiable evidence
 
 This page exists so reviewers can check every claim in the application in one place.
-Last verified: 2026-12-16 (all links resolved via GitHub API and npm registry).
+Last verified: 2026-12-19 (all links resolved via GitHub API and npm registry).
 
 ## 1. The project
 
@@ -21,7 +21,7 @@ contextlint is a zero-dependency, fully local linter for AI agent instruction fi
 | 11 published versions, 0.1.0 → 0.5.1 | `https://registry.npmjs.org/@rzj5/contextlint` returns versions: 0.0.0-stage, 0.1.0, 0.2.0–0.2.2, 0.3.0, 0.4.0–0.4.2, 0.5.0, 0.5.1; dist-tag latest = 0.5.1 |
 | Tests green, 11/11 rules covered | `npm test` → "contextlint test OK — all 11 rules covered" |
 | Repository self-lint | `node cli.mjs . --json` → 100/100 (A), 0 issues |
-| CI live and passing | https://github.com/rzj5/contextlint/actions/runs/50332951905 — conclusion: success |
+| CI live and passing | https://github.com/rzj5/contextlint/actions/runs/50334177940 — conclusion: success |
 | CI workflow source | https://github.com/rzj5/contextlint/blob/main/.github/workflows/contextlint.yml |
 | Discussions enabled | https://github.com/rzj5/contextlint/discussions/2 |
 
@@ -32,9 +32,10 @@ contextlint is a zero-dependency, fully local linter for AI agent instruction fi
 | langflow-ai/langflow | 157k | `AGENTS.md` mixes `npm run` (L249) and `yarn` (L257); new `conflicting-package-manager` rule hit it on the real main branch | https://github.com/langflow-ai/langflow/issues/16689#issuecomment-7765851590 |
 | langflow-ai/langflow (fix PR) | 157k | Re-scan after the fix PR: 100/100, zero issues | https://github.com/langflow-ai/langflow/pull/16756#issuecomment-7767586029 |
 | anomalyco/opencode | 233k | `AGENTS.md` 84/100, two undecidable `vague-wording` hits | https://github.com/rzj5/contextlint/blob/main/docs/REAL-WORLD-FINDINGS.md |
+| anomalyco/opencode | 233k | Issue #72470: `AGENTS.md` with unresolved Git merge conflict markers injected as instructionDelta mid-session — motivated the `merge-conflict-marker` rule (v0.5.1) | https://github.com/anomalyco/opencode/issues/72470#issuecomment-7846005879 |
 | 20-project bulk scan | up to 208k | 14/20 `SKILL.md` files in anthropics/skills had >=1 hit; findings drove a false-positive fix + regression test | https://github.com/rzj5/contextlint/blob/main/docs/BULK-SCAN-2026-12.md |
 
-All 7 comment IDs cited in the application were checked through the GitHub Issues Comments API:
+All 8 comment IDs cited in the application were checked through the GitHub Issues Comments API:
 each exists, author is `rzj5`, and each body mentions contextlint.
 
 ## 4. Community contributions (verified comment IDs)
@@ -44,6 +45,8 @@ each exists, author is `rzj5`, and each body mentions contextlint.
 - anthropics/claude-code#2544 — comment 7768551075 (CLAUDE.md rules ignored; 38-comment thread)
 - Fission-AI/OpenSpec#2341 — comment 7760406837
 - teamvibeai/poller-brain#750 — comment 7760155455
+- dwebagents/AgentPipe#2213 — issue https://github.com/dwebagents/AgentPipe/issues/2213 (AGENTS.md scan 89/100; missing build/test commands + write scope)
+- anomalyco/opencode#72470 — comment 7846005879 (new `merge-conflict-marker` rule as CI guard for conflicted AGENTS.md)
 
 ## 5. Honest adoption status
 
@@ -52,8 +55,9 @@ each exists, author is `rzj5`, and each body mentions contextlint.
   same maintainer**, not a third-party adopter.
 - GitHub code search finds other repositories named "contextlint", but their workflows call
   their own `run-contextlint.ts` scripts; they do **not** use `@rzj5/contextlint`. Not counted.
-- GitHub stars: 0. The npm registry confirms 8 published versions; the npm download API now
-  reports **179 downloads in the last week / last month** (2026-12-17). Real usage exists,
+- GitHub stars: 0. The npm registry confirms 11 published versions (0.0.0-stage, 0.1.0, 0.2.0–0.2.2,
+  0.3.0, 0.4.0–0.4.2, 0.5.0, 0.5.1; latest = 0.5.1); the npm download API reports
+  **1192 downloads in the last week** (2026-12-17). Real usage exists,
   though it has not yet converted into stars or third-party GitHub integrations.
 - Reported plainly because the program verifies GitHub accounts and repository activity.
 
