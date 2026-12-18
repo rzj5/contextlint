@@ -30,16 +30,18 @@
 ## 3. 已核验的硬证据（全部可复核，链接随文附上）
 
 - **npm 持续迭代**：`@rzj5/contextlint@0.5.1`（https://www.npmjs.com/package/@rzj5/contextlint），registry 可见 11 个版本 0.1.0→0.5.1，均基于真实反馈修规则。`npm test` 全绿，11 条规则全覆盖回归测试。
-- **CI 已接通并跑绿**：`.github/workflows/contextlint.yml`（push main / PR 触发，`npm test` + 自 lint 基线 diff + PR 行内注释 + 报告上传），首次运行 success：https://github.com/rzj5/contextlint/actions/runs/49785091291 。仓库自评 100/100。
+- **CI 已接通并跑绿**：`.github/workflows/contextlint.yml`（push main / PR 触发，`npm test` + 自 lint 基线 diff + PR 行内注释 + 报告上传），最新运行 success：https://github.com/rzj5/contextlint/actions/runs/50334177940 。仓库自评 100/100。
 - **配套项目 dogfood 已合并**：`rzj5/dsh-hooks` 通过 PR #1（https://github.com/rzj5/dsh-hooks/pull/1）接入 contextlint 作为 PR 守卫，已合并（同一维护者的配套项目，自证工作流可用，非第三方采用）。
 - **被顶级开源项目缺陷反向验证**：`langflow-ai/langflow`（157k star）issue #16689 报告 AGENTS.md 内 npm/yarn 命令冲突；新写的 `conflicting-package-manager` 规则在真实 main 分支精准命中（npm:249 vs yarn:257）：https://github.com/langflow-ai/langflow/issues/16689#issuecomment-7765851590 。修复 PR #16756 复扫 100/100：https://github.com/langflow-ai/langflow/pull/16756#issuecomment-7767586029 。
 - **赛道重要性被独立验证（2026）**：Codacy 推出 [AgentLinter](https://blog.codacy.com/introducing-agentlinter-codacy-now-scans-your-ai-agent-config-files) 扫描 agent 配置文件；同期出现 [agents-lint](https://github.com/giacomo/agents-lint)、[ghostrules](https://github.com/BardLaudian/ghostrules) 等独立工具。多家团队同时进入 = 这条基础设施需求是真实的，不是个人臆想；contextlint 的差异化是零依赖本地运行 + PR 基线 diff（只报新引入问题）+ 多文件类型一把扫。
-- **5 处高星社区实质贡献**（非灌水，均为可复现数据）：
+- **7 处高星社区实质贡献**（非灌水，均为可复现数据）：
   - `anthropics/skills#2048`（SKILL.md 长度讨论）：https://github.com/anthropics/skills/issues/2048#issuecomment-7768428962
   - `anthropics/skills#591`（长对话指令衰减 / index-page）：https://github.com/anthropics/skills/issues/591#issuecomment-7768595079
   - `anthropics/claude-code#2544`（CLAUDE.md 规则被忽略，38 条讨论）：https://github.com/anthropics/claude-code/issues/2544#issuecomment-7768551075
   - `Fission-AI/OpenSpec#2341`：https://github.com/Fission-AI/OpenSpec/issues/2341#issuecomment-7760406837
   - `teamvibeai/poller-brain#750`：https://github.com/teamvibeai/poller-brain/issues/750#issuecomment-7760155455
+  - `dwebagents/AgentPipe#2213`（205 star，AGENTS.md 89/100 扫描报告）：https://github.com/dwebagents/AgentPipe/issues/2213
+  - `anomalyco/opencode#72470`（233k star，AGENTS.md 冲突标记注入问题，对应新规则 `merge-conflict-marker`）：https://github.com/anomalyco/opencode/issues/72470#issuecomment-7846005879
 - **批量真实扫描 + 误报驱动进化**：20 个高星项目指令文件实测（skills 208k / claude-code 159k / langflow 157k / vllm 99k），见 `docs/BULK-SCAN-2026-12.md`；扫描中发现误报→修规则→补回归测试→复扫验证，正是 Codex 要支持的闭环。
 - **维护者落地包**：`docs/ADOPT-IN-5-MINUTES.md`、`docs/REAL-WORLD-FINDINGS.md`、`docs/RULES.md`、中英双语文章（`docs/ARTICLE.zh.md` / `docs/ARTICLE.en.md`）。
 - **公认证据页（供评委逐条核验）**：`docs/CODEX-EVIDENCE.md`，含全部链接、版本数、评论 ID 与诚实的采用现状披露。
