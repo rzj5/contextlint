@@ -8,6 +8,7 @@
 - 新增 `--fail-on error|warn|info|none` CLI 退出码阈值
 - `package.json` 补全 repository/homepage/bugs/author，并用 `files` 白名单发布（npm 包不再夹带申请文档、测试与内部配置）
 - 新增回归测试：围栏隔离、配置、SARIF、CLI `--help`/`--version`
+- Action 改为直接运行 action 自带的 `cli.mjs`（不再 `npx` 拉取 npm 版本），版本随 action tag 锁定、离线可复现
 
 ## 0.4.2 (2026-12-18)
 - 修复 `--recursive` 漏扫点开头目录：`.github/copilot-instructions.md` 现可被递归发现并参与 lint（此前整个 `.github/` 被跳过，与内置文件承诺不符）
