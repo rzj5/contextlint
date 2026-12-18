@@ -1,4 +1,4 @@
-# contextlint 规则手册（10 条）
+# contextlint 规则手册（11 条）
 
 每条规则回答三个问题：**为什么抓**、**反例**、**怎么改**。代码块（` ``` ` / `~~~`）内的内容不参与文本类规则，示例不会被误报；`no-commands` 例外——它会看代码块，因为命令通常写在代码块里。
 
@@ -162,6 +162,25 @@ cd docs && yarn install && yarn start。
 全仓库统一用 pnpm：pnpm install、pnpm test、pnpm --dir docs dev。
 ```
 单行明确写「npm 或 yarn 都可以」视为任选，不报冲突。
+
+---
+
+## 11. `merge-conflict-marker` · error
+
+**为什么**：`git merge` / `git rebase` 在指令文件里留下冲突标记时，agent 会把 `<<<<<<<` / `=======` / `>>>>>>>` 和两套互相矛盾的规则一起读进去。真实案例：`anomalyco/opencode#72470`——冲突中的 `AGENTS.md` 被当作 instructionDelta 注入会话。代码块内示例不误报。
+
+❌
+```
+<<<<<<< HEAD
+请用中文回答。
+=======
+Respond in English.
+>>>>>>> feature
+```
+✅
+```
+（解决冲突，只保留最终规则）
+```
 
 ---
 
