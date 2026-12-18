@@ -12,16 +12,16 @@ contextlint is a zero-dependency, fully local linter for AI agent instruction fi
 - Repo: https://github.com/rzj5/contextlint
 - npm: https://www.npmjs.com/package/@rzj5/contextlint
 - Run: `npx -y @rzj5/contextlint@latest . --recursive`
-- 10 rules, JSON output, CI exit codes, SVG badge, PR-aware GitHub Action (baseline diff, inline comments).
+- 11 rules, JSON output, SARIF, config file, CI exit codes, SVG badge, PR-aware GitHub Action (baseline diff, inline comments).
 
 ## 2. Active maintenance (verified)
 
 | Claim | Verification |
 |---|---|
-| 10 published versions, 0.1.0 → 0.5.0 | `https://registry.npmjs.org/@rzj5/contextlint` returns versions: 0.0.0-stage, 0.1.0, 0.2.0–0.2.2, 0.3.0, 0.4.0–0.4.2, 0.5.0; dist-tag latest = 0.5.0 |
-| Tests green, 10/10 rules covered | `npm test` → "contextlint test OK — all 10 rules covered" |
+| 11 published versions, 0.1.0 → 0.5.1 | `https://registry.npmjs.org/@rzj5/contextlint` returns versions: 0.0.0-stage, 0.1.0, 0.2.0–0.2.2, 0.3.0, 0.4.0–0.4.2, 0.5.0, 0.5.1; dist-tag latest = 0.5.1 |
+| Tests green, 11/11 rules covered | `npm test` → "contextlint test OK — all 11 rules covered" |
 | Repository self-lint | `node cli.mjs . --json` → 100/100 (A), 0 issues |
-| CI live and passing | https://github.com/rzj5/contextlint/actions/runs/49785091291 — conclusion: success |
+| CI live and passing | https://github.com/rzj5/contextlint/actions/runs/50332951905 — conclusion: success |
 | CI workflow source | https://github.com/rzj5/contextlint/blob/main/.github/workflows/contextlint.yml |
 | Discussions enabled | https://github.com/rzj5/contextlint/discussions/2 |
 
