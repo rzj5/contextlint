@@ -52,7 +52,7 @@ runs:
         [ "$RECURSIVE" = "true" ] && FLAGS="$FLAGS --recursive"
         if [ -n "$BASELINE" ] && [ -f "$BASELINE" ]; then FLAGS="$FLAGS --diff $BASELINE"; fi
         # shellcheck disable=SC2086
-        npx --yes @rzj5/contextlint@0.5.0 "$PATH_ARG" $FLAGS --json > contextlint-report.json || true
+        node "$GITHUB_ACTION_PATH/cli.mjs" "$PATH_ARG" $FLAGS --json > contextlint-report.json || true
         node "$GITHUB_ACTION_PATH/badge.mjs" contextlint-report.json > contextlint-badge.svg
         FAIL_ON="$FAIL_ON" node "$GITHUB_ACTION_PATH/scripts/action-report.mjs"
     - name: Comment summary on PR
