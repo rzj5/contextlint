@@ -118,7 +118,15 @@ assert.equal(help.status, 0)
 assert.ok(help.stdout.includes('Usage:'), '--help missing usage')
 const ver = spawnSync(process.execPath, [cli, '--version'], { encoding: 'utf8' })
 assert.equal(ver.status, 0)
-assert.equal(ver.stdout.trim(), '0.5.0')
+assert.equal(ver.stdout.trim(), '0.5.1')
+
+// merge-conflict-marker: 未解决的 Git 合并冲突标记（源自 anomalyco/opencode#72470）
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), '# Agent rules\n<<<<<<< HEAD\n请用中文回答。\n=======\nRespond in English.\n>>>>>>> feature\n路径：只改 src/。\n测试命令：npm test。\n')
+const conflict = scan(tmp)
+assert.ok(conflict.issues.find((i) => i.rule === 'merge-conflict-marker'), 'missed merge conflict marker')
+// 代码块里的冲突标记示例不应误报
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), '# Agent rules\n请用中文回答。\n路径：只改 src/。\n测试命令：npm test。\n```\n<<<<<<< HEAD\n=======\n>>>>>>>\n```\n')
+assert.equal(scan(tmp).issues.filter((i) => i.rule === 'merge-conflict-marker').length, 0, 'fenced conflict marker false positive')
 
 fs.rmSync(tmp, { recursive: true, force: true })
-console.log('contextlint test OK — all 10 rules covered; baseline+diff; fences masked for text rules; recursive finds .github/; config+SARIF+CLI flags; clean file scores 100')
+console.log('contextlint test OK — all 11 rules covered; baseline+diff; fences masked for text rules; recursive finds .github/; config+SARIF+CLI flags; clean file scores 100')
