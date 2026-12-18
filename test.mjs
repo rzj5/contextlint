@@ -73,5 +73,21 @@ assert.equal(scan(tmp).issues.filter((i) => i.rule === 'no-scope').length, 0, 'n
 fs.writeFileSync(path.join(tmp, 'AGENTS.md'), Array(405).fill('用中文回答。').join('\n') + '\n路径：只改 src/。\n测试命令：npm test。\n')
 assert.ok(scan(tmp).issues.find((i) => i.rule === 'too-long'), 'missed too-long')
 
+// recursive: 必须发现点开头目录里的指令文件（此前 .github/ 被整体跳过）
+const dotDir = path.join(tmp, '.github')
+fs.mkdirSync(dotDir, { recursive: true })
+fs.writeFileSync(path.join(dotDir, 'copilot-instructions.md'), '# Copilot\n请用中文回答。用 gpt-3.5 处理。\n')
+const rec = scan(tmp, { recursive: true })
+assert.ok(rec.files.some((f) => f.file.includes('copilot-instructions.md')), 'recursive missed .github/copilot-instructions.md')
+assert.ok(rec.issues.some((i) => i.rule === 'stale-model' && i.file.includes('copilot-instructions.md')), 'recursive file not linted')
+assert.ok(!rec.files.some((f) => f.file.includes('/.git/')), 'recursive should still skip .git')
+fs.rmSync(dotDir, { recursive: true, force: true })
+
+// no-commands: 散文里分别提到工具名和"测试"不算写了命令；真实命令不误报
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), '# Agent rules\n路径：只改 src/。\nWe use npm for packages. Run the tests before submitting.\n')
+assert.ok(scan(tmp).issues.find((i) => i.rule === 'no-commands'), 'prose with npm+tests false-passed as having a command')
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), '# Agent rules\n路径：只改 src/。\n测试命令：npm test。\n')
+assert.equal(scan(tmp).issues.filter((i) => i.rule === 'no-commands').length, 0, 'real command false positive')
+
 fs.rmSync(tmp, { recursive: true, force: true })
-console.log('contextlint test OK — all 10 rules covered (conflict/stale/vague/no-commands/no-scope/too-long/commit-style/duplicate/emphasis/package-manager); baseline+diff; code-fence safe; clean file scores 100')
+console.log('contextlint test OK — all 10 rules covered; baseline+diff; code-fence safe; recursive finds .github/; no-commands needs real command; clean file scores 100')
