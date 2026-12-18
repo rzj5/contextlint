@@ -89,5 +89,36 @@ assert.ok(scan(tmp).issues.find((i) => i.rule === 'no-commands'), 'prose with np
 fs.writeFileSync(path.join(tmp, 'AGENTS.md'), '# Agent rules\n路径：只改 src/。\n测试命令：npm test。\n')
 assert.equal(scan(tmp).issues.filter((i) => i.rule === 'no-commands').length, 0, 'real command false positive')
 
+// 代码块：文本类规则必须忽略围栏里的示例；no-commands 仍能识别围栏里的命令
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), '# Agent rules\n请用中文回答。\n路径：只改 src/。\n```bash\n# example: gpt-3.5 用法\nCRITICAL NEVER MUST ALWAYS IMPORTANT DO NOT\n```\n```bash\nnpm test\n```\n')
+const fenced = scan(tmp)
+assert.equal(fenced.issues.filter((i) => i.rule === 'stale-model' || i.rule === 'emphasis-overuse').length, 0, 'fenced example leaked into text rules')
+assert.equal(fenced.issues.filter((i) => i.rule === 'no-commands').length, 0, 'command inside fence should count')
+
+// 配置：rules off / 级别覆盖 / ignore
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), '# Agent rules\n请用中文回答。\n用 gpt-3.5 处理。\n')
+fs.writeFileSync(path.join(tmp, '.contextlintrc.json'), JSON.stringify({ rules: { 'no-commands': 'off', 'no-scope': 'off', 'stale-model': 'off' } }))
+const cfgd = scan(tmp)
+assert.equal(cfgd.issues.filter((i) => i.rule === 'stale-model').length, 0, 'config rule off failed')
+assert.equal(cfgd.score, 100, 'config off should restore score')
+fs.rmSync(path.join(tmp, '.contextlintrc.json'))
+
+// SARIF 2.1.0 输出
+import { toSarif } from './core.mjs'
+fs.writeFileSync(path.join(tmp, 'AGENTS.md'), '# Agent rules\n请用中文回答。用 gpt-3.5 处理。\n路径：只改 src/。\n测试命令：npm test。\n')
+const sarif = JSON.parse(toSarif(scan(tmp)))
+assert.equal(sarif.version, '2.1.0')
+assert.ok(sarif.runs[0].results.some((r) => r.ruleId === 'stale-model'), 'sarif missing result')
+
+// CLI: --help / --version
+import { spawnSync } from 'node:child_process'
+const cli = new URL('./cli.mjs', import.meta.url).pathname
+const help = spawnSync(process.execPath, [cli, '--help'], { encoding: 'utf8' })
+assert.equal(help.status, 0)
+assert.ok(help.stdout.includes('Usage:'), '--help missing usage')
+const ver = spawnSync(process.execPath, [cli, '--version'], { encoding: 'utf8' })
+assert.equal(ver.status, 0)
+assert.equal(ver.stdout.trim(), '0.5.0')
+
 fs.rmSync(tmp, { recursive: true, force: true })
-console.log('contextlint test OK — all 10 rules covered; baseline+diff; code-fence safe; recursive finds .github/; no-commands needs real command; clean file scores 100')
+console.log('contextlint test OK — all 10 rules covered; baseline+diff; fences masked for text rules; recursive finds .github/; config+SARIF+CLI flags; clean file scores 100')
