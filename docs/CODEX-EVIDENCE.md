@@ -76,3 +76,5 @@ diff that fails only on newly introduced issues, and multi-format coverage in a 
 - Maintainer automation: mine real open-source instruction files for new bad patterns, add regression tests.
 - Release workflow: full rule run, changelog, badge/CI consistency checks before publish.
 - Triage: reproduce false-positive reports and prepare minimal fix PRs.
+
+- **第三方 agent 项目缺陷实证（2026-12-18）**：`dwebagents/AgentPipe`（205 star）的 AGENTS.md 用 contextlint 扫描得 89/100，命中 `no-commands` + `no-scope` 两条真实缺陷；提交可复现 issue（含修复补丁建议）：https://github.com/dwebagents/AgentPipe/issues/2213 。这是继 langflow 之后又一个被 contextlint 检出真实问题的外部项目。
