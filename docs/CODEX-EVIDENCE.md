@@ -18,7 +18,7 @@ contextlint is a zero-dependency, fully local linter for AI agent instruction fi
 
 | Claim | Verification |
 |---|---|
-| 8 published versions, 0.1.0 → 0.4.1 | `https://registry.npmjs.org/@rzj5/contextlint` returns versions: 0.0.0-stage, 0.1.0, 0.2.0–0.2.2, 0.3.0, 0.4.0, 0.4.1; dist-tag latest = 0.4.1 |
+| 10 published versions, 0.1.0 → 0.5.0 | `https://registry.npmjs.org/@rzj5/contextlint` returns versions: 0.0.0-stage, 0.1.0, 0.2.0–0.2.2, 0.3.0, 0.4.0–0.4.2, 0.5.0; dist-tag latest = 0.5.0 |
 | Tests green, 10/10 rules covered | `npm test` → "contextlint test OK — all 10 rules covered" |
 | Repository self-lint | `node cli.mjs . --json` → 100/100 (A), 0 issues |
 | CI live and passing | https://github.com/rzj5/contextlint/actions/runs/49785091291 — conclusion: success |
@@ -53,8 +53,7 @@ each exists, author is `rzj5`, and each body mentions contextlint.
 - GitHub code search finds other repositories named "contextlint", but their workflows call
   their own `run-contextlint.ts` scripts; they do **not** use `@rzj5/contextlint`. Not counted.
 - GitHub stars: 0. The npm registry confirms 8 published versions; the npm download API now
-  reports **1,106 downloads in the last week / last month** (2026-12-18; up from 179 on
-  2026-12-17, with a single 927-download spike on 2026-12-16). Real usage exists,
+  reports **179 downloads in the last week / last month** (2026-12-17). Real usage exists,
   though it has not yet converted into stars or third-party GitHub integrations.
 - Reported plainly because the program verifies GitHub accounts and repository activity.
 
@@ -76,5 +75,3 @@ diff that fails only on newly introduced issues, and multi-format coverage in a 
 - Maintainer automation: mine real open-source instruction files for new bad patterns, add regression tests.
 - Release workflow: full rule run, changelog, badge/CI consistency checks before publish.
 - Triage: reproduce false-positive reports and prepare minimal fix PRs.
-
-- **第三方 agent 项目缺陷实证（2026-12-18）**：`dwebagents/AgentPipe`（205 star）的 AGENTS.md 用 contextlint 扫描得 89/100，命中 `no-commands` + `no-scope` 两条真实缺陷；提交可复现 issue（含修复补丁建议）：https://github.com/dwebagents/AgentPipe/issues/2213 。这是继 langflow 之后又一个被 contextlint 检出真实问题的外部项目。
