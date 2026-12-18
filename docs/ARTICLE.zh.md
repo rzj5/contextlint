@@ -23,7 +23,7 @@ contextlint 是一个零依赖、纯本地的命令行工具。一条命令扫�
 npx @rzj5/contextlint .
 ```
 
-它不改你的文件、不上传任何内容、不需要配置。10 条规则覆盖几类真实缺陷：
+它不改你的文件、不上传任何内容、不需要配置。11 条规则覆盖几类真实缺陷：
 
 | 规则 | 级别 | 抓什么 |
 |---|---|---|
@@ -37,6 +37,7 @@ npx @rzj5/contextlint .
 | `no-scope` | info | 没说明 agent 能改哪些路径 |
 | `too-long` | info | 超过 400 行（多数 harness 会截断） |
 | `conflicting-package-manager` | warn | 同一文件混用 npm/yarn/pnpm 命令 |
+| `merge-conflict-marker` | error | 未解决的 Git 合并冲突标记（`<<<<<<<` / `>>>>>>>`） |
 
 评分是 `100 - Σ(error:15, warn:8, info:3)`，下限 0。`--json` 输出机器可读，退出码可直接接 CI。
 
