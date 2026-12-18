@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 (2026-12-18)
+- 修复 `--recursive` 漏扫点开头目录：`.github/copilot-instructions.md` 现可被递归发现并参与 lint（此前整个 `.github/` 被跳过，与内置文件承诺不符）
+- 收紧 `no-commands`：要求工具名紧跟动作形成一条可执行命令；散文中分别提到工具名与"测试"不再误判为已写命令
+- 新增两条回归测试（递归发现点目录 / 假命令不通过）；修正文章中规则数（9→10）与 README 下载数据
+
 ## 0.4.1 (2026-12-16)
 - 修复 `duplicate-rules` 误报：Markdown 表格行（`|---|---|`、表头、数据行）与加粗小标题不再被当成重复指令（由批量扫描 anthropics/skills 时发现）
 - 测试补齐 10 条规则全覆盖：新增 `no-scope` / `too-long` 正例与反例 + Markdown 表格防误报回归测试
