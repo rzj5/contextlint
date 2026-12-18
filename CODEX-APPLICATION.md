@@ -1,6 +1,6 @@
 # Codex for Open Source 申请文案 — contextlint（评审对齐版）
 
-> 项目：https://github.com/rzj5/contextlint ｜ 维护者：rzj5（冉志坚）｜ 版本：v0.4.1 ｜ 目标福利：6 个月 ChatGPT Pro（含 Codex）+ API credits + Codex Security
+> 项目：https://github.com/rzj5/contextlint ｜ 维护者：rzj5（冉志坚）｜ 版本：v0.5.0 ｜ 目标福利：6 个月 ChatGPT Pro（含 Codex）+ API credits + Codex Security
 
 ## 0. 先看清评审标准（来自官方页面，2026-12-16 核对）
 
@@ -18,7 +18,7 @@
 | 官方标准 | contextlint 的对应证据 | 强度 |
 |---|---|---|
 | clear importance to the ecosystem | 每个 coding agent（Codex / Claude Code / Cursor / Cline）都读 AGENTS.md / CLAUDE.md / SKILL.md；2026 年 Codacy 推出 AgentLinter、多个独立工具（agents-lint / ghostrules）同期出现——赛道重要性被市场验证。contextlint 差异化：零依赖纯本地 + PR-aware 基线 diff + 多文件类型一把扫 | 强（生态位） |
-| active open-source project | 7 次真实发版 0.1.0→0.4.1，均基于真实反馈修规则/修误报；CI 已上线并跑绿 | 强 |
+| active open-source project | 9 次真实发版 0.1.0→0.5.0，均基于真实反馈修规则/修误报；CI 已上线并跑绿 | 强 |
 | meaningful usage | npm 包 `npx @rzj5/contextlint .` 全网可运行；在配套项目 dsh-hooks 里 dogfood（PR #1 已合并，挂 badge + CI）；批量扫描 20 个真实高星项目验证规则 | 中 |
 | broad adoption | 尚早期——**不虚构**。用 5 处高星社区的实际贡献和被 157k/208k star 项目缺陷反向验证来替代 | 弱→用 importance 补 |
 | Codex 用途对口 | PR review / maintainer automation / release workflow / triage 四类场景全部写进第 4 节 | 强 |
@@ -29,7 +29,7 @@
 
 ## 3. 已核验的硬证据（全部可复核，链接随文附上）
 
-- **npm 持续迭代**：`@rzj5/contextlint@0.4.1`（https://www.npmjs.com/package/@rzj5/contextlint），registry 可见 8 个版本 0.1.0→0.4.1，均基于真实反馈修规则。`npm test` 全绿，10 条规则全覆盖回归测试。
+- **npm 持续迭代**：`@rzj5/contextlint@0.5.0`（https://www.npmjs.com/package/@rzj5/contextlint），registry 可见 10 个版本 0.1.0→0.5.0，均基于真实反馈修规则。`npm test` 全绿，10 条规则全覆盖回归测试。
 - **CI 已接通并跑绿**：`.github/workflows/contextlint.yml`（push main / PR 触发，`npm test` + 自 lint 基线 diff + PR 行内注释 + 报告上传），首次运行 success：https://github.com/rzj5/contextlint/actions/runs/49785091291 。仓库自评 100/100。
 - **配套项目 dogfood 已合并**：`rzj5/dsh-hooks` 通过 PR #1（https://github.com/rzj5/dsh-hooks/pull/1）接入 contextlint 作为 PR 守卫，已合并（同一维护者的配套项目，自证工作流可用，非第三方采用）。
 - **被顶级开源项目缺陷反向验证**：`langflow-ai/langflow`（157k star）issue #16689 报告 AGENTS.md 内 npm/yarn 命令冲突；新写的 `conflicting-package-manager` 规则在真实 main 分支精准命中（npm:249 vs yarn:257）：https://github.com/langflow-ai/langflow/issues/16689#issuecomment-7765851590 。修复 PR #16756 复扫 100/100：https://github.com/langflow-ai/langflow/pull/16756#issuecomment-7767586029 。
@@ -63,7 +63,7 @@
 - **What the project does**:
   > contextlint is a zero-dependency, fully local linter for AI agent instruction files (AGENTS.md, CLAUDE.md, SKILL.md, .cursorrules). It catches conflicting rules, stale model names, vague wording, and missing build/test commands before an agent misreads them. One command — `npx @rzj5/contextlint .` — turns hidden ambiguity into an actionable fix list, with JSON output, CI exit codes, SVG badges, and a PR-aware GitHub Action that only fails on newly introduced issues.
 - **Why it matters**:
-  > Every coding agent (Codex, Claude Code, Cursor, Cline) reads AGENTS.md / CLAUDE.md / SKILL.md. Conflicting instructions make agents behave randomly; stale model names and vague wording silently degrade output. This is now a recognized ecosystem pain point: in 2026 Codacy launched AgentLinter and several independent tools appeared in the same space, confirming demand. contextlint is the zero-dependency, fully local option with a unique PR-aware baseline diff (fails only on newly introduced issues) and multi-format coverage. It is published to npm (8 versions to v0.4.1), dogfooded as a PR guard in a companion project via a merged PR, and its rules were validated against real defects in a 157k-star project (langflow) plus five high-star community contributions. A small project in a freshly validated but still under-served infrastructure position — exactly the kind the program invites you to apply for and explain.
+  > Every coding agent (Codex, Claude Code, Cursor, Cline) reads AGENTS.md / CLAUDE.md / SKILL.md. Conflicting instructions make agents behave randomly; stale model names and vague wording silently degrade output. This is now a recognized ecosystem pain point: in 2026 Codacy launched AgentLinter and several independent tools appeared in the same space, confirming demand. contextlint is the zero-dependency, fully local option with a unique PR-aware baseline diff (fails only on newly introduced issues) and multi-format coverage. It is published to npm (10 versions to v0.5.0), dogfooded as a PR guard in a companion project via a merged PR, and its rules were validated against real defects in a 157k-star project (langflow) plus five high-star community contributions. A small project in a freshly validated but still under-served infrastructure position — exactly the kind the program invites you to apply for and explain.
 - **How you'll use Codex**:
   > PR review of new lint rules (generate adversarial samples, verify no false positives), automated mining of real-world instruction files for new bad patterns with regression tests, release verification (full rule run + changelog + badge/CI consistency), and triaging false-positive reports with minimal fix PRs.
 
