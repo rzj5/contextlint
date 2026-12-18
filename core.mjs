@@ -2,30 +2,41 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+export const VERSION = '0.5.0'
+
 export const INSTRUCTION_FILES = [
   'AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'SKILL.md',
   '.cursorrules', '.github/copilot-instructions.md', 'CONTRIBUTING.md',
 ]
 
+// 把围栏代码块内的行替换为空行（保留行号）：文本类规则只看正文，避免示例被误报
+export function maskFences(lines) {
+  let inFence = false
+  return lines.map((l) => {
+    if (/^\s*(```|~~~)/.test(l)) { inFence = !inFence; return '' }
+    return inFence ? '' : l
+  })
+}
+
 const RULES = [
   {
     id: 'conflicting-language', severity: 'error',
     title: '语言指令互相冲突',
-    check({ text }) {
-      const zh = /用中文(回答|回复|输出)|请(用|使用)中文|always (respond|answer) in chinese/i.test(text)
-      const en = /respond in english|answer in english|always use english|请用英文|用英语回答/i.test(text)
+    check({ proseText }) {
+      const zh = /用中文(回答|回复|输出)|请(用|使用)中文|always (respond|answer) in chinese/i.test(proseText)
+      const en = /respond in english|answer in english|always use english|请用英文|用英语回答/i.test(proseText)
       return zh && en ? [{ line: 1, msg: '同时要求用中文和英文回答，agent 会随机选一种。明确单一语言。' }] : []
     },
   },
   {
     id: 'stale-model', severity: 'warn',
     title: '过时的模型名',
-    check({ text, rel }) {
+    check({ proseText, rel }) {
       const out = []
       const re = /gpt-3\.5|claude-2(?:\.1)?|davinci|code-davinci|gpt-4(?![\w-])/gi
       let m
-      while ((m = re.exec(text))) {
-        out.push({ line: text.slice(0, m.index).split('\n').length, msg: `发现过时模型名 "${m[0]}"，核对当前可用模型再写死。` })
+      while ((m = re.exec(proseText))) {
+        out.push({ line: proseText.slice(0, m.index).split('\n').length, msg: `发现过时模型名 "${m[0]}"，核对当前可用模型再写死。` })
       }
       return out.slice(0, 5)
     },
@@ -33,10 +44,10 @@ const RULES = [
   {
     id: 'vague-wording', severity: 'warn',
     title: '模糊、不可执行的措辞',
-    check({ lines }) {
+    check({ proseLines }) {
       const re = /尽量|适当|合理|酌情|必要时|as appropriate|where possible|try to|when needed/i
       const out = []
-      lines.forEach((l, i) => { if (re.test(l) && !/^\s*#/.test(l)) out.push({ line: i + 1, msg: `模糊措辞 "${(l.match(re) || [''])[0]}"：改成可判定的规则（阈值/路径/命令）。` }) })
+      proseLines.forEach((l, i) => { if (re.test(l) && !/^\s*#/.test(l)) out.push({ line: i + 1, msg: `模糊措辞 "${(l.match(re) || [''])[0]}"：改成可判定的规则（阈值/路径/命令）。` }) })
       return out.slice(0, 8)
     },
   },
@@ -68,11 +79,11 @@ const RULES = [
   {
     id: 'conflicting-commit-style', severity: 'warn',
     title: 'commit 风格指令互相冲突',
-    check({ lines }) {
+    check({ proseLines }) {
       const conventional = /conventional commit|feat\(scope\)|feat\(.*\):|type\(scope\):/i
       const plain = /plain imperative|capitalized imperative|no prefix|without prefix|plain subject/i
       let convLine = 0, plainLine = 0
-      lines.forEach((l, i) => {
+      proseLines.forEach((l, i) => {
         if (i === 0 || /^\s*#/.test(l)) return
         if (conventional.test(l) && !convLine) convLine = i + 1
         if (plain.test(l) && !plainLine) plainLine = i + 1
@@ -85,11 +96,11 @@ const RULES = [
   {
     id: 'duplicate-rules', severity: 'warn',
     title: '重复的规则行',
-    check({ lines }) {
+    check({ proseLines }) {
       const seen = new Map()
       const out = []
       let inFence = false
-      lines.forEach((l, i) => {
+      proseLines.forEach((l, i) => {
         if (/^\s*(```|~~~)/.test(l)) { inFence = !inFence; return }
         if (inFence) return
         const norm = l.trim().toLowerCase().replace(/^[-*\d.\s]+/, '')
@@ -106,8 +117,8 @@ const RULES = [
   {
     id: 'emphasis-overuse', severity: 'info',
     title: '全大写强调过多',
-    check({ text }) {
-      const hits = text.match(/\b(CRITICAL|NEVER|MUST|ALWAYS|IMPORTANT|DO NOT)\b/g) || []
+    check({ proseText }) {
+      const hits = proseText.match(/\b(CRITICAL|NEVER|MUST|ALWAYS|IMPORTANT|DO NOT)\b/g) || []
       return hits.length > 5
         ? [{ line: 1, msg: `发现 ${hits.length} 处全大写强调（CRITICAL/NEVER/MUST…）。当前模型对这些不再特殊加权，改写成带理由的普通规则更有效。` }]
         : []
@@ -116,10 +127,10 @@ const RULES = [
   {
     id: 'conflicting-package-manager', severity: 'warn',
     title: '包管理器命令互相冲突',
-    check({ lines }) {
+    check({ proseLines }) {
       const re = /\b(npm|pnpm|yarn|bun)\s+(install|add|ci|run|start|test|dev)\b/g
       const found = new Map()
-      lines.forEach((l, i) => {
+      proseLines.forEach((l, i) => {
         if (/^\s*#/.test(l)) return
         const inLine = new Set()
         const lineRe = new RegExp(re.source, 'g')
@@ -168,21 +179,50 @@ export function diffReport(report, baseline) {
 export function lintFile(filePath, root) {
   const text = fs.readFileSync(filePath, 'utf8')
   const lines = text.split('\n')
+  const proseLines = maskFences(lines)
+  const proseText = proseLines.join('\n')
   const rel = path.relative(root, filePath) || path.basename(filePath)
   const issues = []
   for (const rule of RULES) {
-    for (const hit of rule.check({ text, lines, rel })) {
+    for (const hit of rule.check({ text, lines, proseText, proseLines, rel })) {
       issues.push({ file: rel, line: hit.line, severity: rule.severity, rule: rule.id, title: rule.title, msg: hit.msg })
     }
   }
   return { file: rel, lines: lines.length, issues }
 }
 
+// 配置文件：.contextlintrc.json —— { "rules": { "no-scope": "off", "vague-wording": "error" }, "ignore": ["vendor/", "docs/"] }
+export function loadConfig(dir) {
+  const p = path.join(dir, '.contextlintrc.json')
+  if (!fs.existsSync(p)) return null
+  try { return JSON.parse(fs.readFileSync(p, 'utf8')) } catch (e) { throw new Error(`配置文件解析失败 ${p}: ${e.message}`) }
+}
+
+export function applyConfig(report, config) {
+  if (!config) return report
+  const rules = config.rules || {}
+  const ignore = config.ignore || []
+  const isIgnored = (f) => ignore.some((pat) => f === pat || f.startsWith(pat.endsWith('/') ? pat : pat + '/') || path.basename(f) === pat)
+  const issues = report.issues
+    .filter((i) => !isIgnored(i.file))
+    .map((i) => {
+      const sev = rules[i.rule]
+      if (sev === 'off' || sev === false) return null
+      if (sev === 'error' || sev === 'warn' || sev === 'info') return { ...i, severity: sev }
+      return i
+    })
+    .filter(Boolean)
+  const score = Math.max(0, 100 - issues.reduce((s, i) => s + COST[i.severity], 0))
+  return { ...report, files: report.files.filter((f) => !isIgnored(f.file)), issues, score, grade: gradeOf(score) }
+}
+
 export function scan(dir = '.', opts = {}) {
   const root = path.resolve(dir)
   if (!fs.existsSync(root)) throw new Error(`目录不存在: ${dir}`)
+  const rootIsFile = fs.statSync(root).isFile()
+  const config = opts.config !== undefined ? opts.config : loadConfig(rootIsFile ? path.dirname(root) : root)
   const found = []
-  if (fs.statSync(root).isFile()) found.push(root)
+  if (rootIsFile) found.push(root)
   else if (opts.recursive) {
     // 递归发现：跳过依赖/构建/版本控制目录，避免把第三方文件算进自己的分数
     const SKIP = new Set(['node_modules', '.git', 'dist', 'build', '.next', '.cache', 'coverage', 'vendor'])
@@ -205,7 +245,36 @@ export function scan(dir = '.', opts = {}) {
   const files = found.map((p) => lintFile(p, root))
   const issues = files.flatMap((f) => f.issues)
   const score = Math.max(0, 100 - issues.reduce((s, i) => s + COST[i.severity], 0))
-  return { root, files: files.map(({ file, lines }) => ({ file, lines })), issues, score, grade: gradeOf(score) }
+  return applyConfig({ root, files: files.map(({ file, lines }) => ({ file, lines })), issues, score, grade: gradeOf(score) }, config)
+}
+
+// SARIF 2.1.0：可直接上传 GitHub Code Scanning
+export function toSarif(report) {
+  const level = (s) => (s === 'error' ? 'error' : s === 'warn' ? 'warning' : 'note')
+  const ids = [...new Set(report.issues.map((i) => i.rule))]
+  return JSON.stringify({
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    version: '2.1.0',
+    runs: [{
+      tool: {
+        driver: {
+          name: 'contextlint',
+          version: VERSION,
+          informationUri: 'https://github.com/rzj5/contextlint',
+          rules: ids.map((id) => {
+            const r = RULES.find((x) => x.id === id)
+            return { id, shortDescription: { text: r ? r.title : id }, defaultConfiguration: { level: r ? level(r.severity) : 'warning' } }
+          }),
+        },
+      },
+      results: report.issues.map((i) => ({
+        ruleId: i.rule,
+        level: level(i.severity),
+        message: { text: `${i.title}: ${i.msg}` },
+        locations: [{ physicalLocation: { artifactLocation: { uri: i.file }, region: { startLine: i.line } } }],
+      })),
+    }],
+  }, null, 2)
 }
 
 export function format(report, json = false) {
