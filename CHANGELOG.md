@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 (2026-12-18)
+- 新增 `--help` / `--version`（此前 `--help` 会直接扫描当前目录）
+- 代码块围栏真正对所有文本类规则生效（此前只有 `duplicate-rules` 处理，文档承诺与实现不符）；`no-commands` 仍读取围栏内命令
+- 新增 `.contextlintrc.json` 配置：按规则 off/改级别、忽略路径；`--config` 指定配置文件
+- 新增 `--sarif`：输出 SARIF 2.1.0，可直接上传 GitHub Code Scanning
+- 新增 `--fail-on error|warn|info|none` CLI 退出码阈值
+- `package.json` 补全 repository/homepage/bugs/author，并用 `files` 白名单发布（npm 包不再夹带申请文档、测试与内部配置）
+- 新增回归测试：围栏隔离、配置、SARIF、CLI `--help`/`--version`
+
 ## 0.4.2 (2026-12-18)
 - 修复 `--recursive` 漏扫点开头目录：`.github/copilot-instructions.md` 现可被递归发现并参与 lint（此前整个 `.github/` 被跳过，与内置文件承诺不符）
 - 收紧 `no-commands`：要求工具名紧跟动作形成一条可执行命令；散文中分别提到工具名与"测试"不再误判为已写命令
