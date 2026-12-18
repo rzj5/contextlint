@@ -43,9 +43,11 @@ const RULES = [
   {
     id: 'no-commands', severity: 'warn',
     title: '缺少构建/测试命令',
-    check({ text }) {
-      const has = /(npm|pnpm|yarn|pytest|cargo|go test|make|gradle|mvn)\b/i.test(text) && /(test|build|run|install|lint)/i.test(text)
-      return has ? [] : [{ line: 1, msg: '没有写构建/测试命令。agent 改完代码无法自检——这是 PR 返工的头号来源。' }]
+    check({ lines }) {
+      // 要求工具名紧跟动作，形成一条可复制执行的命令；散文中分别提到工具名和"测试"不算。
+      const cmd = /\b(npm|pnpm|yarn|bun|npx)\s+(run\s+)?(test|build|lint|install|ci|dev|start|check|add)\b|\b(pytest|cargo\s+(test|build)|go\s+test|make(\s+\w+)?|gradle|mvn)\b/i
+      const has = lines.some((l) => !/^\s*#/.test(l) && cmd.test(l))
+      return has ? [] : [{ line: 1, msg: '没有写出可执行的构建/测试命令（如 npm test、pnpm build、pytest）。agent 改完代码无法自检——这是 PR 返工的头号来源。' }]
     },
   },
   {
@@ -188,7 +190,6 @@ export function scan(dir = '.', opts = {}) {
       let entries = []
       try { entries = fs.readdirSync(d, { withFileTypes: true }) } catch { return }
       for (const e of entries) {
-        if (e.name.startsWith('.') && e.name !== '.cursorrules' && !e.name.startsWith('.cursor')) continue
         const full = path.join(d, e.name)
         if (e.isDirectory()) { if (!SKIP.has(e.name)) walk(full) }
         else if (e.isFile() && INSTRUCTION_FILES.some((n) => path.basename(n) === e.name)) found.push(full)
