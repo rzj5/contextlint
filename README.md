@@ -7,7 +7,7 @@
 [![CI](https://github.com/rzj5/contextlint/actions/workflows/contextlint.yml/badge.svg)](https://github.com/rzj5/contextlint/actions/workflows/contextlint.yml)
 [![npm downloads](https://img.shields.io/npm/dm/%40rzj5%2Fcontextlint)](https://www.npmjs.com/package/@rzj5/contextlint)
 
-> 真实使用数据（2026-12-18）：npm registry 记录 **1192 次下载/周**，8 个已发布版本。数据可在 npm 官方 API 与 shields 徽章处公开核验。
+> 真实使用数据（2026-12-18）：npm registry 记录 **1192 次下载/周**，10 个已发布版本。数据可在 npm 官方 API 与 shields 徽章处公开核验。
 
 **零依赖，Node >= 18。** 不上传任何文件，完全本地运行。
 
@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: rzj5/contextlint@v0.4.0
+      - uses: rzj5/contextlint@v0.5.0
         with:
           fail-on: warn
 ```
@@ -61,7 +61,24 @@ npx @rzj5/contextlint . --recursive --save-baseline .contextlint-baseline.json
 
 之后 CI 里配置 `baseline: .contextlint-baseline.json`，只有新增违规才让构建失败。
 
-CLI 参数：`--recursive/-r` 递归扫所有指令文件；`--save-baseline <file>` 存基线；`--diff <file>` 只报新增问题。
+CLI 参数：`--recursive/-r` 递归扫所有指令文件；`--save-baseline <file>` 存基线；`--diff <file>` 只报新增问题；`--sarif` 输出 SARIF 2.1.0（接 GitHub Code Scanning）；`--config <file>` 指定配置；`--fail-on error|warn|info|none` 控制退出码；`--help` / `--version`。
+
+### 配置（`.contextlintrc.json`）
+
+放在项目根目录会自动加载；可关闭规则、改严重级别、忽略路径：
+
+```json
+{
+  "rules": { "no-scope": "off", "vague-wording": "error" },
+  "ignore": ["vendor/", "docs/"]
+}
+```
+
+### SARIF（GitHub Code Scanning）
+
+```bash
+npx @rzj5/contextlint . --sarif > contextlint.sarif
+```
 
 → **维护者 5 分钟接入清单**：[docs/ADOPT-IN-5-MINUTES.md](docs/ADOPT-IN-5-MINUTES.md)（复制即用）
 → **真实开源项目体检数据**：[docs/REAL-WORLD-FINDINGS.md](docs/REAL-WORLD-FINDINGS.md)（23 万星 opencode、15 万星 langflow 等实测）
@@ -118,6 +135,7 @@ contextlint 本身就是一个真实的 context-engineering 工具：它消费 a
 ## 社区与发布
 
 - Show and tell 公告：https://github.com/rzj5/contextlint/discussions/2
+- v0.5.0 Release Notes（配置/SARIF/围栏修复）：https://github.com/rzj5/contextlint/releases/tag/v0.5.0
 - v0.4.1 Release Notes（含 Markdown 表格误报修复）：https://github.com/rzj5/contextlint/releases/tag/v0.4.1
 - v0.4.0 Release Notes：https://github.com/rzj5/contextlint/releases/tag/v0.4.0
 - 全平台发布文案（Show HN / Reddit / X / V2EX / 掘金）：[docs/LAUNCH-POSTS.md](docs/LAUNCH-POSTS.md)
