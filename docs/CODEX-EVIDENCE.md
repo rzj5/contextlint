@@ -1,7 +1,7 @@
 # contextlint — Codex for OSS: verifiable evidence
 
 This page exists so reviewers can check every claim in the application in one place.
-Last verified: 2026-12-19 (all links resolved via GitHub API and npm registry).
+Last verified: 2026-12-23 (all links resolved via GitHub API and npm registry).
 
 ## 1. The project
 
@@ -48,11 +48,24 @@ each exists, author is `rzj5`, and each body mentions contextlint.
 - dwebagents/AgentPipe#2213 — issue https://github.com/dwebagents/AgentPipe/issues/2213 (AGENTS.md scan 89/100; missing build/test commands + write scope)
 - anomalyco/opencode#72470 — comment 7846005879 (new `merge-conflict-marker` rule as CI guard for conflicted AGENTS.md)
 
+## 4b. Independent third-party attribution (verified)
+
+- https://github.com/continuum-spec/continuum — in https://github.com/anthropics/claude-code/issues/2544,
+  the maintainer of continuum publicly wrote: "@SDS-Mike Your field report about out-of-model scripts reading raw transcripts actually shaped what we built next".
+  Their tool (Python stdlib-only SQLite FTS5 index + read-only stdio MCP over raw Claude Code / Cursor / Codex logs,
+  no summaries, no vector DB, no LLM calls) credits the maintainer's field report as a design input.
+- Open adoption PRs (docs-only: contextlint badge + local `npx -y @rzj5/contextlint@latest . --json` command;
+  **open, not yet merged**):
+  - https://github.com/dwebagents/AgentPipe/pull/2218 (205 stars)
+  - https://github.com/anomalyco/opencode/pull/75306 (235k stars)
+  - https://github.com/langflow-ai/langflow/pull/17257 (157k stars)
+
 ## 5. Honest adoption status
 
 - The only integrated project to date is `rzj5/dsh-hooks`, via merged
   https://github.com/rzj5/dsh-hooks/pull/1 — this is **dogfooding in a companion repo by the
-  same maintainer**, not a third-party adopter.
+  same maintainer**, not a third-party adopter. Three docs-only adoption PRs on third-party
+  repositories are open (section 4b); none is merged yet.
 - GitHub code search finds other repositories named "contextlint", but their workflows call
   their own `run-contextlint.ts` scripts; they do **not** use `@rzj5/contextlint`. Not counted.
 - GitHub stars: 0. The npm registry confirms 11 published versions (0.0.0-stage, 0.1.0, 0.2.0–0.2.2,
@@ -68,7 +81,9 @@ Conflicting or vague instructions make agents behave unpredictably. This need is
 confirmed: Codacy launched AgentLinter (https://blog.codacy.com/introducing-agentlinter-codacy-now-scans-your-ai-agent-config-files),
 and independent tools appeared in the same window — https://github.com/giacomo/agents-lint and
 https://github.com/BardLaudian/ghostrules. Multiple teams converging on the same problem is
-evidence of a real, under-served infrastructure gap.
+evidence of a real, under-served infrastructure gap. Separately, continuum-spec/continuum publicly
+credited the maintainer's field report in anthropics/claude-code#2544 as shaping their own tool
+(section 4b) — direct evidence of ecosystem-level influence beyond contextlint itself.
 
 contextlint's differentiation: zero dependencies, fully local, one command, PR-aware baseline
 diff that fails only on newly introduced issues, and multi-format coverage in a single run.

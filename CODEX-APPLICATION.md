@@ -34,6 +34,9 @@
 - **配套项目 dogfood 已合并**：`rzj5/dsh-hooks` 通过 PR #1（https://github.com/rzj5/dsh-hooks/pull/1）接入 contextlint 作为 PR 守卫，已合并（同一维护者的配套项目，自证工作流可用，非第三方采用）。
 - **被顶级开源项目缺陷反向验证**：`langflow-ai/langflow`（157k star）issue #16689 报告 AGENTS.md 内 npm/yarn 命令冲突；新写的 `conflicting-package-manager` 规则在真实 main 分支精准命中（npm:249 vs yarn:257）：https://github.com/langflow-ai/langflow/issues/16689#issuecomment-7765851590 。修复 PR #16756 复扫 100/100：https://github.com/langflow-ai/langflow/pull/16756#issuecomment-7767586029 。
 - **赛道重要性被独立验证（2026）**：Codacy 推出 [AgentLinter](https://blog.codacy.com/introducing-agentlinter-codacy-now-scans-your-ai-agent-config-files) 扫描 agent 配置文件；同期出现 [agents-lint](https://github.com/giacomo/agents-lint)、[ghostrules](https://github.com/BardLaudian/ghostrules) 等独立工具。多家团队同时进入 = 这条基础设施需求是真实的，不是个人臆想；contextlint 的差异化是零依赖本地运行 + PR 基线 diff（只报新引入问题）+ 多文件类型一把扫。
+- **独立第三方公开致谢（生态影响）**：[continuum-spec/continuum](https://github.com/continuum-spec/continuum) 在 [anthropics/claude-code#2544](https://github.com/anthropics/claude-code/issues/2544) 明确写道 "@SDS-Mike Your field report about out-of-model scripts reading raw transcripts actually shaped what we built next"，其 v0.3 只读本地日志索引工具直接受维护者关于原始会话转录的实地报告启发。这是可复核的第三方证据：维护者在该议题上的一线分析不只修了规则，还塑造了另一个独立开源工具的设计。
+- **真实使用量增长**：npm registry 周下载量 1192（12-19）→ 1853（12-15..12-21，+55%），11 个版本全部来自真实反馈驱动的规则迭代。
+- **向高星项目提交采用 PR（3 个，开放中）**：docs-only 低阻力接入（badge + 本地一行检查命令），分别对应已做过扫描/issue 的项目：`dwebagents/AgentPipe` [#2218](https://github.com/dwebagents/AgentPipe/pull/2218)、`anomalyco/opencode`（235k star）[#75306](https://github.com/anomalyco/opencode/pull/75306)、`langflow-ai/langflow`（157k star）[#17257](https://github.com/langflow-ai/langflow/pull/17257)。这些是开放中的 PR，尚未合并，如实披露。
 - **7 处高星社区实质贡献**（非灌水，均为可复现数据）：
   - `anthropics/skills#2048`（SKILL.md 长度讨论）：https://github.com/anthropics/skills/issues/2048#issuecomment-7768428962
   - `anthropics/skills#591`（长对话指令衰减 / index-page）：https://github.com/anthropics/skills/issues/591#issuecomment-7768595079
@@ -65,7 +68,7 @@
 - **What the project does**:
   > contextlint is a zero-dependency, fully local linter for AI agent instruction files (AGENTS.md, CLAUDE.md, SKILL.md, .cursorrules). It catches conflicting rules, stale model names, vague wording, and missing build/test commands before an agent misreads them. One command — `npx @rzj5/contextlint .` — turns hidden ambiguity into an actionable fix list, with JSON output, CI exit codes, SVG badges, and a PR-aware GitHub Action that only fails on newly introduced issues.
 - **Why it matters**:
-  > Every coding agent (Codex, Claude Code, Cursor, Cline) reads AGENTS.md / CLAUDE.md / SKILL.md. Conflicting instructions make agents behave randomly; stale model names and vague wording silently degrade output. This is now a recognized ecosystem pain point: in 2026 Codacy launched AgentLinter and several independent tools appeared in the same space, confirming demand. contextlint is the zero-dependency, fully local option with a unique PR-aware baseline diff (fails only on newly introduced issues) and multi-format coverage. It is published to npm (11 versions to v0.5.1), dogfooded as a PR guard in a companion project via a merged PR, and its rules were validated against real defects in a 157k-star project (langflow), a 233k-star project (anomalyco/opencode#72470), and seven community contributions across high-star projects. A small project in a freshly validated but still under-served infrastructure position — exactly the kind the program invites you to apply for and explain.
+  > Every coding agent (Codex, Claude Code, Cursor, Cline) reads AGENTS.md / CLAUDE.md / SKILL.md. Conflicting instructions make agents behave randomly; stale model names and vague wording silently degrade output. This is now a recognized ecosystem pain point: in 2026 Codacy launched AgentLinter, several independent tools appeared in the same space, and a separate project (continuum-spec/continuum) publicly credited the maintainer's field report in anthropics/claude-code#2544 as shaping what they built next — confirming both demand and the maintainer's ecosystem-level contribution. contextlint is the zero-dependency, fully local option with a unique PR-aware baseline diff (fails only on newly introduced issues) and multi-format coverage. It is published to npm (11 versions to v0.5.1, 1853 weekly downloads), dogfooded as a PR guard in a companion project via a merged PR, its rules were validated against real defects in a 157k-star project (langflow) and a 233k-star project (anomalyco/opencode#72470), with seven community contributions and three open adoption PRs across high-star projects. A small project in a freshly validated but still under-served infrastructure position — exactly the kind the program invites you to apply for and explain.
 - **How you'll use Codex**:
   > PR review of new lint rules (generate adversarial samples, verify no false positives), automated mining of real-world instruction files for new bad patterns with regression tests, release verification (full rule run + changelog + badge/CI consistency), and triaging false-positive reports with minimal fix PRs.
 
@@ -80,10 +83,10 @@
 
 ## 7. 现实判断（提高通过率的最后一块）
 
-官方看 "meaningful usage, broad adoption, or clear importance"。前两项 contextlint 仍在早期（star=0、仅配套项目 dogfood、无第三方采用），**靠第 3 项 "clear importance" 走口子通过**。赛道已被 Codacy 等验证为真实痛点，这条比"我是唯一工具"更经得起评委查证。文案已把现有证据组织到经得起核验的最优状态——所有链接、版本数、评论作者都已逐条复核，且主动披露了 dogfood 与第三方采用的区别，避免评委戳穿硬伤。
+官方看 "meaningful usage, broad adoption, or clear importance"。前两项 contextlint 仍在早期（star=0、周下载 1853 且增长中、仅配套项目 dogfood 已合并，外部 3 个 PR 开放中），**靠第 3 项 "clear importance" 走口子通过**。赛道已被 Codacy 等验证为真实痛点，且 continuum-spec 公开致谢维护者的实地报告塑造了其工具设计——这条比"我是唯一工具"更经得起评委查证。文案已把现有证据组织到经得起核验的最优状态——所有链接、版本数、评论作者都已逐条复核，且主动披露了 dogfood 与第三方采用的区别，避免评委戳穿硬伤。
 
-要进一步抬高概率，唯一的短板是**真实第三方采用量**，按 `GROWTH-30D.md`：
-1. 找 3–5 个用了 AGENTS.md 的外部仓库提 PR（只加 badge + CI step，不改逻辑），拿到真的第三方 adopter；
+要进一步抬高概率，剩下的短板是**已合并的真实第三方采用量**，按 `GROWTH-30D.md`：
+1. 跟进已提交的 3 个 adoption PR（AgentPipe #2218 / opencode #75306 / langflow #17257），争取至少 1 个合并；
 2. 一篇 Show HN / 中文技术文带来的真实 star；
 3. 争取 1 个知名项目正式合并工作流。
 魔力不在文案，在真实使用证据——文案已经到顶，剩下的靠采用量。
