@@ -1,2 +1,8 @@
 {"date":"2026-12-16","stars":0,"forks":0,"issues":0,"subscribers":0,"commits":44,"contributors":1,"npm_version":"0.1.0","downloads_week":null,"downloads_month":null,"note":"基线首次记录；npm downloads API 尚未收录新包"}
 {"date":"2026-12-16","event":"9 rules -> npm 0.2.x","community_contribution":"poller-brain#750 comment","self_dogfood":"100/100 A","ci":"added .github/workflows/contextlint.yml","npm_latest":"0.2.1","npm_install_verified":true}
+{"date": "2026-12-17", "stars": 0, "forks": 0, "issues": 0, "subscribers": 0, "downloads_week": 179, "downloads_month": 179}
+{"date": "2026-12-18", "stars": 0, "forks": 0, "issues": 0, "subscribers": 0, "downloads_week": 1106, "downloads_month": 1106}
+{"date":"2026-12-18","event":"evening growth","action":"published Chinese article as public issue #4 (indexable)","npm_dl_recheck":1192,"token_scopes":"repo (gist unavailable)","self_lint":"100/A, npm test OK"}
+{"date":"2026-12-18","event":"third-party contribution","action":"AgentPipe#2213 contextlint scan 89/100, no-commands+no-scope findings, reproducible","repo":"dwebagents/AgentPipe","stars":205,"url":"https://github.com/dwebagents/AgentPipe/issues/2213"}
+{"date": "2026-12-19", "stars": 0, "forks": 0, "issues": 1, "downloads_week": 1192, "downloads_month": 1192}
+{"date": "2026-12-23", "stars": 0, "forks": 0, "issues": 1, "downloads_week": 1853, "note": "weekly downloads 12-15..12-21; synced local 0.5.1 source to remote; restored .gitignore (tgz/node_modules)"}
