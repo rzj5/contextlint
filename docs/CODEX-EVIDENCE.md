@@ -57,7 +57,7 @@ each exists, author is `rzj5`, and each body mentions contextlint.
   their own `run-contextlint.ts` scripts; they do **not** use `@rzj5/contextlint`. Not counted.
 - GitHub stars: 0. The npm registry confirms 11 published versions (0.0.0-stage, 0.1.0, 0.2.0–0.2.2,
   0.3.0, 0.4.0–0.4.2, 0.5.0, 0.5.1; latest = 0.5.1); the npm download API reports
-  **1192 downloads in the last week** (2026-12-17). Real usage exists,
+  **1853 downloads in the last week** (2026-12-21). Real usage exists,
   though it has not yet converted into stars or third-party GitHub integrations.
 - Reported plainly because the program verifies GitHub accounts and repository activity.
 
