@@ -56,16 +56,23 @@ each exists, author is `rzj5`, and each body mentions contextlint.
   no summaries, no vector DB, no LLM calls) credits the maintainer's field report as a design input.
 - Open adoption PRs (docs-only: contextlint badge + local `npx -y @rzj5/contextlint@latest . --json` command;
   **open, not yet merged**):
-  - https://github.com/dwebagents/AgentPipe/pull/2218 (205 stars)
-  - https://github.com/anomalyco/opencode/pull/75306 (235k stars)
-  - https://github.com/langflow-ai/langflow/pull/17257 (157k stars)
+  - https://github.com/dwebagents/AgentPipe/pull/2218 (205 stars) — open, no review yet
+  - https://github.com/anomalyco/opencode/pull/75306 (235k stars) — open; compliance bot confirmed
+    "It now meets our contributing guidelines" after the PR description was updated to the template
+  - https://github.com/langflow-ai/langflow/pull/17257 (157k stars) — **closed** by maintainer
+    (`mendonk`) as "not needed"
+- Fix PR driven by a contextlint finding (**open, not yet merged**):
+  - https://github.com/langflow-ai/langflow/pull/17295 — adds `make lint` / `make unit_tests` /
+    formatting commands to `CLAUDE.md`, resolving the `no-commands` finding documented in
+    `docs/REAL-WORLD-FINDINGS.md` (92/100).
 
 ## 5. Honest adoption status
 
 - The only integrated project to date is `rzj5/dsh-hooks`, via merged
   https://github.com/rzj5/dsh-hooks/pull/1 — this is **dogfooding in a companion repo by the
-  same maintainer**, not a third-party adopter. Three docs-only adoption PRs on third-party
-  repositories are open (section 4b); none is merged yet.
+  same maintainer**, not a third-party adopter. Two docs-only adoption PRs and one finding-driven
+  fix PR on third-party repositories are open (section 4b); one badge PR was closed as "not needed";
+  none is merged yet.
 - GitHub code search finds other repositories named "contextlint", but their workflows call
   their own `run-contextlint.ts` scripts; they do **not** use `@rzj5/contextlint`. Not counted.
 - GitHub stars: 0. The npm registry confirms 11 published versions (0.0.0-stage, 0.1.0, 0.2.0–0.2.2,
