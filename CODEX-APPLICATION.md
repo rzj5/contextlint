@@ -38,6 +38,7 @@
 - **真实使用量增长**：npm registry 周下载量 1192（12-19）→ 1853（12-15..12-21，+55%），11 个版本全部来自真实反馈驱动的规则迭代。
 - **向高星项目提交采用 PR（开放中，尚未合并）**：docs-only 低阻力接入（badge + 本地一行检查命令），`dwebagents/AgentPipe` [#2218](https://github.com/dwebagents/AgentPipe/pull/2218)、`anomalyco/opencode`（235k star）[#75306](https://github.com/anomalyco/opencode/pull/75306)（已按 PR 模板修订并通过合规机器人："It now meets our contributing guidelines"）；`langflow-ai/langflow` [#17257](https://github.com/langflow-ai/langflow/pull/17257) 被维护者以 "not needed" 关闭。
 - **扫描发现 → 真实修复 PR**：`langflow-ai/langflow`（157k star）`CLAUDE.md` 的 `no-commands` 发现（92/100）已转成实质修复 PR [#17295](https://github.com/langflow-ai/langflow/pull/17295)，补上 `DEVELOPMENT.md` 里的 `make lint` / `make unit_tests` / 格式化命令，开放中。这是"工具发现真实缺陷 → 直接修好"的闭环证据。
+- **`anomalyco/opencode` 指令文件修复 PR**：[#75780](https://github.com/anomalyco/opencode/pull/75780) 把 `AGENTS.md` 中两处 `vague-wording`（`when needed`、`where possible`，84/100）改成可判定规则，复扫 100/100；PR 描述按官方模板填写，开放中。
 - **7 处高星社区实质贡献**（非灌水，均为可复现数据）：
   - `anthropics/skills#2048`（SKILL.md 长度讨论）：https://github.com/anthropics/skills/issues/2048#issuecomment-7768428962
   - `anthropics/skills#591`（长对话指令衰减 / index-page）：https://github.com/anthropics/skills/issues/591#issuecomment-7768595079

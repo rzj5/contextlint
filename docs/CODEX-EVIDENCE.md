@@ -65,6 +65,8 @@ each exists, author is `rzj5`, and each body mentions contextlint.
   - https://github.com/langflow-ai/langflow/pull/17295 — adds `make lint` / `make unit_tests` /
     formatting commands to `CLAUDE.md`, resolving the `no-commands` finding documented in
     `docs/REAL-WORLD-FINDINGS.md` (92/100).
+  - https://github.com/anomalyco/opencode/pull/75780 — replaces two `vague-wording` phrases
+    (`when needed`, `where possible`) in `AGENTS.md` with decidable rules; rescan 84 → 100.
 
 ## 5. Honest adoption status
 
