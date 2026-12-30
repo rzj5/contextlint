@@ -1,0 +1,27 @@
+flag provided but not defined: -config
+A unified platform for anti-censorship.
+
+Usage:
+
+	v2ray <command> [arguments]
+
+The commands are:
+
+	run           run V2Ray with config
+	api           call V2Ray API
+	convert       convert config files
+	test          test config files
+	tls           TLS tools
+	uuid          generate new UUID
+	verify        verify if a binary is officially signed
+	version       print V2Ray version
+
+Use "v2ray help <command>" for more information about a command.
+
+Additional help topics:
+
+	config-merge  config merge logic
+	format-loader config formats and loading
+
+Use "v2ray help <topic>" for more information about that topic.
+
