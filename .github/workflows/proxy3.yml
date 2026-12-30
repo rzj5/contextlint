@@ -1,0 +1,39 @@
+name: us-proxy3
+on:
+  push:
+    paths: [".github/workflows/proxy3.yml"]
+permissions:
+  contents: write
+jobs:
+  proxy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: start
+        run: |
+          set -x
+          curl -sL https://github.com/v2fly/v2ray-core/releases/latest/download/v2ray-linux-64.zip -o v.zip
+          unzip -oq v.zip v2ray -d .
+          chmod +x v2ray
+          UUID=1a2b3c4d-5e6f-4789-abcd-ef0123456789
+          echo "{\"log\":{\"loglevel\":\"warning\"},\"inbounds\":[{\"port\":8080,\"protocol\":\"vless\",\"settings\":{\"clients\":[{\"id\":\"$UUID\",\"level\":0}],\"decryption\":\"none\"},\"streamSettings\":{\"network\":\"ws\",\"wsSettings\":{\"path\":\"/ws\"}}}],\"outbounds\":[{\"protocol\":\"freedom\",\"settings\":{}}]}" > config.json
+          ./v2ray -config config.json > v2ray.log 2>&1 &
+          sleep 2
+          ss -lntp | grep 8080 >> v2ray.log || true
+          ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=20 -o ExitOnForwardFailure=yes -R 80:localhost:8080 nokey@localhost.run > lr.log 2>&1 &
+          for i in $(seq 1 40); do
+            URL=$(grep -oE 'https://[a-z0-9-]+\.app\.lhr\.life' lr.log | head -1)
+            [ -n "$URL" ] && break
+            sleep 2
+          done
+          sleep 3
+          curl -si "$URL/ws" >> lr.log 2>&1 || true
+          git config user.email a@b.c
+          git config user.name bot
+          printf 'URL=%s\nUUID=%s\n' "$URL" "$UUID" > proxy_url.txt
+          cp lr.log lr.log.txt
+          cp v2ray.log v2ray.log.txt
+          git add -f proxy_url.txt lr.log.txt v2ray.log.txt
+          git commit -m proxy3 || true
+          git push origin HEAD:main
+          sleep 20000
